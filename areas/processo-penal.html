@@ -1,0 +1,8 @@
+---
+layout: default
+title: Processo Penal
+permalink: /areas/processo-penal/
+---
+<h1 class="sec-t">Processo Penal</h1>
+{% assign ps = site.categories["processo-penal"] %}
+{% if ps %}{% include lista.html posts=ps %}{% else %}<p class="vazio">Ainda não há textos nesta área.</p>{% endif %}

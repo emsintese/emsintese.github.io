@@ -1,0 +1,13 @@
+---
+layout: default
+---
+{% assign area = site.areas | where: "slug", page.categories.first | first %}
+<article class="post">
+  <p class="meta">{{ area.nome }} · {{ page.date | date: "%d/%m/%Y" }}</p>
+  <h1>{{ page.title }}</h1>
+  {% if page.resumo %}<div class="sintese"><span>Em síntese</span>{{ page.resumo }}</div>{% endif %}
+  {{ content }}
+  {% if page.fontes %}
+  <section class="fontes"><h2>Fontes</h2><ul>{% for f in page.fontes %}<li>{{ f }}</li>{% endfor %}</ul></section>
+  {% endif %}
+</article>

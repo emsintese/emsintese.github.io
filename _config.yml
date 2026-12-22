@@ -1,0 +1,19 @@
+title: Em Síntese
+description: Direito constitucional, penal e militar em consulta rápida.
+lang: pt-BR
+url: "https://emsintese.github.io"
+baseurl: "/emsintese"   # se o repositório for renomeado para emsintese.github.io, troque para ""
+instagram: emsintesejur
+permalink: /:categories/:title/
+timezone: America/Sao_Paulo
+markdown: kramdown
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+areas:
+  - { slug: constitucional, nome: Constitucional }
+  - { slug: penal, nome: Penal }
+  - { slug: processo-penal, nome: Processo Penal }
+  - { slug: militar, nome: Militar }
+  - { slug: geral, nome: Geral }
+exclude: [README.md]

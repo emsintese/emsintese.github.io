@@ -1,0 +1,9 @@
+<header class="topo">
+  <div class="wrap topo-in">
+    <a class="marca" href="{{ '/' | relative_url }}">EM SÍNTESE</a>
+    <nav>
+      {% for a in site.areas %}<a href="{{ '/areas/' | append: a.slug | append: '/' | relative_url }}">{{ a.nome }}</a>{% endfor %}
+      <a href="{{ '/sobre/' | relative_url }}">Sobre</a>
+    </nav>
+  </div>
+</header>

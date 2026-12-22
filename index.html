@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<section class="intro">
+  <h1>Direito em consulta rápida.</h1>
+  <p>{{ site.description }}</p>
+  <input id="busca" type="search" placeholder="Buscar por tema, tribunal, informativo…" autocomplete="off">
+</section>
+<div id="resultados"></div>
+<div id="todos">
+  <h2 class="sec">Mais recentes</h2>
+  {% include lista.html posts=site.posts %}
+</div>
+<script>
+(function(){
+  var q=document.getElementById('busca'),res=document.getElementById('resultados'),todos=document.getElementById('todos'),idx=null;
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+  q.addEventListener('input',function(){
+    var v=norm(q.value.trim());
+    if(!v){res.innerHTML='';todos.style.display='';return}
+    function go(){
+      var termos=v.split(/\s+/);
+      var hits=idx.filter(function(p){var h=norm(p.title+' '+p.resumo+' '+p.area+' '+p.texto);return termos.every(function(t){return h.indexOf(t)>-1})});
+      todos.style.display='none';
+      res.innerHTML=hits.length?'<ul class="lista">'+hits.map(function(p){return '<li><a class="item" href="'+p.url+'"><span class="meta">'+p.area+' · '+p.data+'</span><span class="t">'+p.title+'</span>'+(p.resumo?'<span class="r">'+p.resumo+'</span>':'')+'</a></li>'}).join('')+'</ul>':'<p class="vazio">Nada encontrado.</p>';
+    }
+    if(idx)go();else fetch('{{ "/busca.json" | relative_url }}').then(function(r){return r.json()}).then(function(d){idx=d;go()});
+  });
+})();
+</script>

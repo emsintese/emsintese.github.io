@@ -1,0 +1,8 @@
+---
+layout: default
+title: Penal
+permalink: /areas/penal/
+---
+<h1 class="sec-t">Penal</h1>
+{% assign ps = site.categories["penal"] %}
+{% if ps %}{% include lista.html posts=ps %}{% else %}<p class="vazio">Ainda não há textos nesta área.</p>{% endif %}
