@@ -1,0 +1,68 @@
+"""Gera cards 1080x1350 (Instagram 4:5) a partir de posts.csv.
+Uso: python gerar_cards.py posts.csv saida/
+"""
+import csv, sys, html, pathlib
+from playwright.sync_api import sync_playwright
+
+HANDLE = "@emsintesejur"
+TEMAS = {
+ "classico": ("--bg:#F4F1EA;--fg:#1C232B;--ac:#6E1E1E;--line:#1C232B33;--muted:#3A434D", ""),
+ "marinho": ("--bg:#14213D;--fg:#F4F1EA;--ac:#C9A96E;--line:#F4F1EA40;--muted:#D5D2CA", ""),
+ "vinho": ("--bg:#5C1A1B;--fg:#F4F1EA;--ac:#E8D9B5;--line:#F4F1EA40;--muted:#E2D6D0", ""),
+ "marinho_vermelho": ("--bg:#FFFFFF;--fg:#14213D;--ac:#8B1E1E;--line:#14213D33;--muted:#3A4660",
+   ".faixa{{position:absolute;left:0;top:0;bottom:0;width:28px;background:#14213D}}"),
+ "editorial": ("--bg:#FFFFFF;--fg:#14213D;--ac:#14213D;--line:#14213D33;--muted:#3A4660",
+   ".faixa{{position:absolute;left:0;right:0;top:0;height:250px;background:#14213D}} .marca{{color:#F4F1EA}} .selo{{color:#F4F1EA!important;border-color:#F4F1EA!important}} .meio{{margin-top:90px}}"),
+}
+
+TEMPLATE = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+:root{{{vars}}}
+{extra}
+*{{margin:0;padding:0;box-sizing:border-box}}
+body{{width:1080px;height:1350px;background:var(--bg);color:var(--fg);
+  font-family:'Inter',sans-serif;}}
+.card{{position:absolute;inset:0;padding:96px 96px 88px;display:flex;flex-direction:column}}
+.top{{display:flex;justify-content:space-between;align-items:center}}
+.marca{{font-family:'Crimson Text',serif;font-size:34px;letter-spacing:.32em;font-weight:600}}
+.selo{{font-size:20px;letter-spacing:.22em;text-transform:uppercase;color:var(--ac);
+  border:2px solid var(--ac);padding:10px 18px;font-weight:600}}
+.meio{{flex:1;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:40px 0}}
+.regua{{height:3px;background:var(--ac);width:120px;margin-bottom:40px}}
+.titulo{{font-family:'Crimson Text',serif;font-weight:700;font-size:70px;line-height:1.08}}
+.corpo{{margin-top:44px}}
+.texto{{font-family:'Crimson Text',serif;font-size:46px;line-height:1.38}}
+.rodape{{border-top:1.5px solid var(--line);padding-top:28px;display:flex;
+  justify-content:space-between;align-items:flex-end;gap:40px}}
+.fonte{{font-size:22px;line-height:1.45;color:var(--muted);max-width:700px}}
+.fonte b{{display:block;font-size:16px;letter-spacing:.2em;color:var(--ac);margin-bottom:6px}}
+.handle{{font-size:22px;font-weight:600;white-space:nowrap}}
+</style></head><body><div class="faixa"></div><div class="card">
+<div class="top"><div class="marca">EM SÍNTESE</div><div class="selo">{serie}</div></div>
+<div class="meio" id="m"><div class="regua"></div>
+<div class="titulo">{titulo}</div>
+<div class="corpo"><p class="texto" id="t">{texto}</p></div></div>
+<div class="rodape"><div class="fonte"><b>FONTE</b>{fonte}</div><div class="handle">{handle}</div></div>
+</div>
+<script>
+const m=document.getElementById('m'),t=document.getElementById('t');let s=56;t.style.fontSize=s+'px';
+while(m.scrollHeight>m.clientHeight&&s>26){{s-=1;t.style.fontSize=s+'px'}}
+</script></body></html>"""
+
+def main(csv_path, out_dir, tema='marinho_vermelho'):
+    out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
+    with open(csv_path, encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if r["status"].strip() == "pronto"]
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={"width": 1080, "height": 1350})
+        for r in rows:
+            vars_, extra = TEMAS[tema]
+            pg.set_content(TEMPLATE.format(handle=HANDLE, vars=vars_, extra=extra.replace('{{','{').replace('}}','}'),
+                **{k: html.escape(v.strip()) for k, v in r.items() if k in ("serie","titulo","texto","fonte")}))
+            pg.wait_for_timeout(150)
+            pg.screenshot(path=str(out / f"card-{r['id']}-{tema}.png"))
+            print("ok", r["id"])
+        b.close()
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else 'marinho_vermelho')
