@@ -9,7 +9,6 @@
   <nav class="menu">
     <div class="wrap menu-in">
       {% for a in site.areas %}<a href="{{ '/areas/' | append: a.slug | append: '/' | relative_url }}">{{ a.nome }}</a>{% endfor %}
-      <a href="{{ '/sobre/' | relative_url }}">Sobre</a>
     </div>
   </nav>
 </header>
