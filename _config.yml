@@ -12,8 +12,9 @@ plugins:
   - jekyll-seo-tag
 areas:
   - { slug: constitucional, nome: Constitucional }
+  - { slug: administrativo, nome: Administrativo }
   - { slug: penal, nome: Penal }
   - { slug: processo-penal, nome: Processo Penal }
   - { slug: militar, nome: Militar }
-  - { slug: geral, nome: Geral }
+  - { slug: outros, nome: Outros }
 exclude: [README.md]
