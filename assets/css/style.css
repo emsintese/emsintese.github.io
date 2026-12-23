@@ -61,3 +61,5 @@ blockquote{margin:20px 0;padding-left:16px;border-left:2px solid var(--linha);co
 .sec-t + .filtro{margin:0 0 18px}
 .card-img{margin:28px 0 0}
 .card-img img{width:100%;max-width:440px;display:block;border:1px solid var(--linha)}
+.post blockquote{font-size:.92rem;line-height:1.5;background:#fff;border-left:3px solid var(--marinho);padding:14px 18px;margin:22px 0 22px 0}
+.post blockquote p{margin:0}

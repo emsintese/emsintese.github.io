@@ -9,6 +9,6 @@ layout: default
   {{ content }}
   {% if page.card %}<figure class="card-img"><img src="{{ page.card | relative_url }}" alt="Card: {{ page.title | escape }}" loading="lazy"></figure>{% endif %}
   {% if page.fontes %}
-  <section class="fontes"><h2>Fontes</h2><ul>{% for f in page.fontes %}<li>{{ f }}</li>{% endfor %}</ul></section>
+  <section class="fontes"><h2>{% if page.tipo == "sintese" %}Fonte{% else %}Referências{% endif %}</h2><ul>{% for f in page.fontes %}<li>{{ f | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}</ul></section>
   {% endif %}
 </article>
