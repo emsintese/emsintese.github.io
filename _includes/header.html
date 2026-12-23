@@ -8,6 +8,7 @@
   </div>
   <nav class="menu">
     <div class="wrap menu-in">
+      <a href="{{ '/' | relative_url }}">Início</a>
       {% for a in site.areas %}<a href="{{ '/areas/' | append: a.slug | append: '/' | relative_url }}">{{ a.nome }}</a>{% endfor %}
     </div>
   </nav>
