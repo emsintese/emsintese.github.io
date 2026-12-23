@@ -1,6 +1,6 @@
 ---
 title: "Justa Causa no oferecimento da denúncia"
-date: 2026-12-23 20:20:00 -0300
+date: 2026-12-23 19:30:00 -0300
 categories: [processo-penal]
 tipo: artigo
 resumo: "Justa causa é a existência de prova de materialidade e indícios mínimos de autoria de que determinada pessoa foi autora de uma infração penal (lastro probatório mínimo)."
