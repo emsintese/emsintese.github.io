@@ -47,13 +47,26 @@ def ler_planilha():
     return [{COLUNAS[k]: (v or "").strip() for k, v in l.items() if k in COLUNAS} for l in linhas]
 
 
-def data_ok(texto):
-    if not texto:
-        return True
+MAX_POR_DIA = 5  # trava de segurança contra excesso de posts num só dia
+
+
+def data_de(texto):
     try:
-        return datetime.strptime(texto, "%d/%m/%Y").date() <= HOJE
+        return datetime.strptime(texto, "%d/%m/%Y").date() if texto else None
     except ValueError:
-        return True
+        return None
+
+
+def escolher(prontos):
+    """Regra da fila:
+    1. Posts com data igual ou anterior a hoje saem todos no mesmo dia (até MAX_POR_DIA).
+    2. Se não houver nenhum com data para hoje, sai o próximo post sem data.
+    3. Posts com data futura esperam o dia deles."""
+    agendados = [p for p in prontos if data_de(p.get("data")) and data_de(p["data"]) <= HOJE]
+    if agendados:
+        return agendados[:MAX_POR_DIA]
+    sem_data = [p for p in prontos if not data_de(p.get("data"))]
+    return sem_data[:1]
 
 
 def legenda(p):
@@ -112,33 +125,40 @@ def main():
         print("Segredo IG_TOKEN ainda não configurado. Nada a fazer.")
         return
     feitos = set(REGISTRO.read_text().split()) if REGISTRO.exists() else set()
-    fila = [p for p in ler_planilha()
-            if p.get("status") == "pronto" and p.get("id") and p["id"] not in feitos and data_ok(p.get("data"))]
-    if not fila:
-        print("Nenhum post pronto na fila.")
+    prontos = [p for p in ler_planilha()
+               if p.get("status") == "pronto" and p.get("id") and p["id"] not in feitos]
+    alvos = escolher(prontos)
+    if not alvos:
+        print("Nada para publicar hoje.")
         return
-    p = fila[0]
-    print(f"Post {p['id']}: {p['titulo']}")
-
+    print("Hoje:", ", ".join(p["id"] for p in alvos))
     CARDS.mkdir(parents=True, exist_ok=True)
-    arquivo = CARDS / f"{p['id']}.jpg"
-    render([(p, arquivo)])
-    print("Legenda:\n" + legenda(p))
 
     if modo != "publicar":
+        for p in alvos:
+            render([(p, CARDS / f"{p['id']}.jpg")])
+            print(f"\nPost {p['id']}: {p['titulo']}\nLegenda:\n{legenda(p)}")
         if os.environ.get("IG_TOKEN"):
             print("Token OK. ID da conta do Instagram:", os.environ.get("IG_USER_ID") or id_da_conta(os.environ["IG_TOKEN"]))
-        print("Modo teste: card gerado, nada foi publicado.")
+        print("Modo teste: cards gerados, nada foi publicado.")
         return
 
+    token = os.environ["IG_TOKEN"]
+    uid = os.environ.get("IG_USER_ID") or id_da_conta(token)
+    for p in alvos:
+        publicar_um(p, token, uid)
+
+
+def publicar_um(p, token, uid):
+    print(f"\nPost {p['id']}: {p['titulo']}")
+    arquivo = CARDS / f"{p['id']}.jpg"
+    render([(p, arquivo)])
     git("add", str(arquivo))
     git("commit", "-m", f"Card {p['id']}")
     git("push")
     url = url_publica(p["id"])
     print("Imagem:", url)
 
-    token = os.environ["IG_TOKEN"]
-    uid = os.environ.get("IG_USER_ID") or id_da_conta(token)
     cont = api("POST", f"{uid}/media", image_url=url, caption=legenda(p), access_token=token)["id"]
     for _ in range(30):
         st = api("GET", cont, fields="status_code", access_token=token).get("status_code")
