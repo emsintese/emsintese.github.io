@@ -1,0 +1,141 @@
+"""Publica no Instagram o próximo post "pronto" da planilha.
+
+Variáveis de ambiente (segredos do GitHub):
+  SHEET_CSV_URL  link CSV da planilha publicada na web
+  IG_TOKEN       token de acesso do Instagram
+  IG_USER_ID     ID da conta profissional do Instagram
+  MODO           "teste" (só gera o card) ou "publicar"
+"""
+import csv, io, json, os, pathlib, subprocess, sys, time, urllib.parse, urllib.request
+from datetime import datetime, timezone, timedelta
+
+from gerar_cards import render
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+CARDS = RAIZ / "assets" / "cards"
+REGISTRO = pathlib.Path(__file__).resolve().parent / "publicados.txt"
+SITE = "https://emsintese.github.io"
+API = "https://graph.instagram.com/v21.0"
+HOJE = datetime.now(timezone(timedelta(hours=-3))).date()
+
+COLUNAS = {"ID": "id", "Status": "status", "Série": "serie", "Título": "titulo", "Texto": "texto",
+           "Fonte": "fonte", "Legenda": "legenda", "Link do blog": "link", "Data de publicação": "data"}
+
+
+def baixar(url):
+    with urllib.request.urlopen(url, timeout=60) as r:
+        return r.read().decode("utf-8")
+
+
+def api(metodo, caminho, **params):
+    dados = urllib.parse.urlencode(params).encode()
+    url = f"{API}/{caminho}"
+    if metodo == "GET":
+        req = urllib.request.Request(url + "?" + dados.decode())
+    else:
+        req = urllib.request.Request(url, data=dados, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        sys.exit(f"Erro da API do Instagram ({e.code}): {e.read().decode()}")
+
+
+def ler_planilha():
+    linhas = list(csv.DictReader(io.StringIO(baixar(os.environ["SHEET_CSV_URL"]))))
+    return [{COLUNAS[k]: (v or "").strip() for k, v in l.items() if k in COLUNAS} for l in linhas]
+
+
+def data_ok(texto):
+    if not texto:
+        return True
+    try:
+        return datetime.strptime(texto, "%d/%m/%Y").date() <= HOJE
+    except ValueError:
+        return True
+
+
+def legenda(p):
+    if p.get("legenda"):
+        return p["legenda"]
+    partes = [p["titulo"], p["texto"], f"Fonte: {p['fonte']}"]
+    if p.get("link"):
+        partes.append("Texto completo no blog (link na bio).")
+    return "\n\n".join(partes)
+
+
+def git(*args):
+    subprocess.run(["git", "-C", str(RAIZ), *args], check=True)
+
+
+def disponivel(url, minutos):
+    fim = time.time() + minutos * 60
+    while time.time() < fim:
+        try:
+            with urllib.request.urlopen(url, timeout=30) as r:
+                if r.status == 200:
+                    return True
+        except Exception:
+            pass
+        time.sleep(20)
+    return False
+
+
+def url_publica(id_):
+    """Prefere o endereço do blog; se o site demorar a atualizar, usa o endereço bruto do GitHub."""
+    site = f"{SITE}/assets/cards/{id_}.jpg"
+    if disponivel(site, 4):
+        return site
+    bruto = f"https://raw.githubusercontent.com/emsintese/emsintese.github.io/main/assets/cards/{id_}.jpg"
+    if disponivel(bruto, 2):
+        return bruto
+    sys.exit("A imagem não ficou disponível a tempo.")
+
+
+def main():
+    modo = os.environ.get("MODO", "teste")
+    feitos = set(REGISTRO.read_text().split()) if REGISTRO.exists() else set()
+    fila = [p for p in ler_planilha()
+            if p.get("status") == "pronto" and p.get("id") and p["id"] not in feitos and data_ok(p.get("data"))]
+    if not fila:
+        print("Nenhum post pronto na fila.")
+        return
+    p = fila[0]
+    print(f"Post {p['id']}: {p['titulo']}")
+
+    CARDS.mkdir(parents=True, exist_ok=True)
+    arquivo = CARDS / f"{p['id']}.jpg"
+    render([(p, arquivo)])
+    print("Legenda:\n" + legenda(p))
+
+    if modo != "publicar":
+        print("Modo teste: card gerado, nada foi publicado.")
+        return
+
+    git("add", str(arquivo))
+    git("commit", "-m", f"Card {p['id']}")
+    git("push")
+    url = url_publica(p["id"])
+    print("Imagem:", url)
+
+    token, uid = os.environ["IG_TOKEN"], os.environ["IG_USER_ID"]
+    cont = api("POST", f"{uid}/media", image_url=url, caption=legenda(p), access_token=token)["id"]
+    for _ in range(30):
+        st = api("GET", cont, fields="status_code", access_token=token).get("status_code")
+        if st == "FINISHED":
+            break
+        if st in ("ERROR", "EXPIRED"):
+            sys.exit(f"O Instagram recusou a imagem (status {st}).")
+        time.sleep(10)
+    post = api("POST", f"{uid}/media_publish", creation_id=cont, access_token=token)
+    print("Publicado no Instagram:", post.get("id"))
+
+    with REGISTRO.open("a") as f:
+        f.write(p["id"] + "\n")
+    git("add", str(REGISTRO))
+    git("commit", "-m", f"Registra publicação do post {p['id']}")
+    git("push")
+
+
+if __name__ == "__main__":
+    main()

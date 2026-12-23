@@ -1,0 +1,47 @@
+name: Publicar no Instagram
+
+on:
+  schedule:
+    - cron: "17 14 * * *"   # todo dia às 11h17 (horário de Brasília)
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "teste = só gera o card; publicar = posta no Instagram"
+        default: teste
+        type: choice
+        options: [teste, publicar]
+
+permissions:
+  contents: write
+
+concurrency: publicar
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependências
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Publicar próximo post
+        env:
+          SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          MODO: ${{ github.event_name == 'schedule' && 'publicar' || inputs.modo }}
+        run: |
+          git config user.name "Em Síntese (robô)"
+          git config user.email "emsintese@users.noreply.github.com"
+          cd _ferramentas && python publicar.py
+      - name: Guardar o card gerado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: card
+          path: assets/cards/*.jpg
+          if-no-files-found: ignore

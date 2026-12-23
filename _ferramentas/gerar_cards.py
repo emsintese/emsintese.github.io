@@ -15,7 +15,7 @@ TEMAS = {
    ".faixa{{position:absolute;left:0;right:0;top:0;height:250px;background:#14213D}} .marca{{color:#F4F1EA}} .selo{{color:#F4F1EA!important;border-color:#F4F1EA!important}} .meio{{margin-top:90px}}"),
 }
 
-TEMPLATE = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+TEMPLATE = """<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@400;600&display=block" rel="stylesheet"><style>
 :root{{{vars}}}
 {extra}
 *{{margin:0;padding:0;box-sizing:border-box}}
@@ -44,25 +44,32 @@ body{{width:1080px;height:1350px;background:var(--bg);color:var(--fg);
 <div class="rodape"><div class="fonte"><b>FONTE</b>{fonte}</div><div class="handle">{handle}</div></div>
 </div>
 <script>
-const m=document.getElementById('m'),t=document.getElementById('t');let s=56;t.style.fontSize=s+'px';
-while(m.scrollHeight>m.clientHeight&&s>26){{s-=1;t.style.fontSize=s+'px'}}
+window.fit=function(){{const m=document.getElementById('m'),t=document.getElementById('t');let s=56;t.style.fontSize=s+'px';
+while(m.scrollHeight>m.clientHeight&&s>26){{s-=1;t.style.fontSize=s+'px'}}}};fit();
 </script></body></html>"""
 
-def main(csv_path, out_dir, tema='marinho_vermelho'):
-    out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
-    with open(csv_path, encoding="utf-8") as f:
-        rows = [r for r in csv.DictReader(f) if r["status"].strip() == "pronto"]
+def render(cards, tema="marinho_vermelho"):
+    """cards: lista de (dict com serie/titulo/texto/fonte, caminho_saida)."""
+    vars_, extra = TEMAS[tema]
+    extra = extra.replace("{{", "{").replace("}}", "}")
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1080, "height": 1350})
-        for r in rows:
-            vars_, extra = TEMAS[tema]
-            pg.set_content(TEMPLATE.format(handle=HANDLE, vars=vars_, extra=extra.replace('{{','{').replace('}}','}'),
-                **{k: html.escape(v.strip()) for k, v in r.items() if k in ("serie","titulo","texto","fonte")}))
-            pg.wait_for_timeout(150)
-            pg.screenshot(path=str(out / f"card-{r['id']}-{tema}.png"))
-            print("ok", r["id"])
+        for r, destino in cards:
+            pg.set_content(TEMPLATE.format(handle=HANDLE, vars=vars_, extra=extra,
+                **{k: html.escape((r.get(k) or "").strip()) for k in ("serie", "titulo", "texto", "fonte")}),
+                wait_until="networkidle")
+            pg.evaluate("document.fonts.ready.then(() => fit())")
+            pg.wait_for_timeout(200)
+            pg.screenshot(path=str(destino), type="jpeg" if str(destino).endswith(".jpg") else "png", **({"quality": 95} if str(destino).endswith(".jpg") else {}))
+            print("card:", destino)
         b.close()
 
+def main(csv_path, out_dir, tema="marinho_vermelho"):
+    out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
+    with open(csv_path, encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if r["status"].strip() == "pronto"]
+    render([(r, out / f"card-{r['id']}.png") for r in rows], tema)
+
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else 'marinho_vermelho')
+    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "marinho_vermelho")
