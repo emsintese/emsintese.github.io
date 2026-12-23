@@ -42,10 +42,11 @@ blockquote{margin:20px 0;padding-left:16px;border-left:2px solid var(--linha);co
 .verbete-palavra .ponto{color:#B83A3A}
 .verbete-def{display:block;font-style:italic;font-size:1.1rem;color:#D5D2CA;margin-top:10px}
 .verbete-def i{color:#C9A96E}
+.menu-in::-webkit-scrollbar{display:none}
 .menu{position:relative;z-index:1;border-top:1px solid rgba(244,241,234,.14);background:rgba(0,0,0,.12)}
-.menu-in{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px 26px;padding-top:13px;padding-bottom:13px;
-  font-family:Inter,sans-serif;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+.menu-in{display:flex;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;justify-content:flex-start;gap:0 18px;padding-top:13px;padding-bottom:13px;
+  font-family:Inter,sans-serif;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
 .menu a{color:#D5D2CA;text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
 .menu a:hover{color:#fff;border-bottom-color:#B83A3A}
 @media(max-width:520px){.banner-in{padding-top:38px;padding-bottom:30px}.verbete-palavra{font-size:2.6rem}
-  .banner::after{font-size:200px}.menu-in{gap:6px 16px}}
+  .banner::after{font-size:200px}.menu-in{gap:0 16px;font-size:.64rem;letter-spacing:.08em;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:30px}}
