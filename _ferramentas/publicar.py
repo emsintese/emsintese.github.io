@@ -3,7 +3,7 @@
 Variáveis de ambiente (segredos do GitHub):
   SHEET_CSV_URL  link CSV da planilha publicada na web
   IG_TOKEN       token de acesso do Instagram
-  IG_USER_ID     ID da conta profissional do Instagram
+  IG_USER_ID     (opcional) ID da conta; se ausente, é descoberto pelo token
   MODO           "teste" (só gera o card) ou "publicar"
 """
 import csv, io, json, os, pathlib, subprocess, sys, time, urllib.parse, urllib.request
@@ -15,7 +15,7 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 CARDS = RAIZ / "assets" / "cards"
 REGISTRO = pathlib.Path(__file__).resolve().parent / "publicados.txt"
 SITE = "https://emsintese.github.io"
-API = "https://graph.instagram.com/v21.0"
+API = "https://graph.facebook.com/v26.0"  # API do Instagram com login unificado
 HOJE = datetime.now(timezone(timedelta(hours=-3))).date()
 
 COLUNAS = {"ID": "id", "Status": "status", "Série": "serie", "Título": "titulo", "Texto": "texto",
@@ -92,13 +92,23 @@ def url_publica(id_):
     sys.exit("A imagem não ficou disponível a tempo.")
 
 
+def id_da_conta(token):
+    contas = api("GET", "me/assigned_instagram_accounts", fields="id,username", access_token=token).get("data", [])
+    for c in contas:
+        if c.get("username") == "emsintesejur":
+            return c["id"]
+    if contas:
+        return contas[0]["id"]
+    sys.exit("Nenhuma conta do Instagram vinculada a este token.")
+
+
 def main():
     modo = os.environ.get("MODO", "teste")
     if not os.environ.get("SHEET_CSV_URL"):
         print("Segredo SHEET_CSV_URL ainda não configurado. Nada a fazer.")
         return
-    if modo == "publicar" and not (os.environ.get("IG_TOKEN") and os.environ.get("IG_USER_ID")):
-        print("Segredos IG_TOKEN/IG_USER_ID ainda não configurados. Nada a fazer.")
+    if modo == "publicar" and not os.environ.get("IG_TOKEN"):
+        print("Segredo IG_TOKEN ainda não configurado. Nada a fazer.")
         return
     feitos = set(REGISTRO.read_text().split()) if REGISTRO.exists() else set()
     fila = [p for p in ler_planilha()
@@ -124,7 +134,8 @@ def main():
     url = url_publica(p["id"])
     print("Imagem:", url)
 
-    token, uid = os.environ["IG_TOKEN"], os.environ["IG_USER_ID"]
+    token = os.environ["IG_TOKEN"]
+    uid = os.environ.get("IG_USER_ID") or id_da_conta(token)
     cont = api("POST", f"{uid}/media", image_url=url, caption=legenda(p), access_token=token)["id"]
     for _ in range(30):
         st = api("GET", cont, fields="status_code", access_token=token).get("status_code")
