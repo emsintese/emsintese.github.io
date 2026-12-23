@@ -6,10 +6,10 @@ Variáveis de ambiente (segredos do GitHub):
   IG_USER_ID     (opcional) ID da conta; se ausente, é descoberto pelo token
   MODO           "teste" (só gera o card) ou "publicar"
 """
-import csv, io, json, os, pathlib, subprocess, sys, time, urllib.parse, urllib.request
+import csv, io, json, os, pathlib, shutil, subprocess, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone, timedelta
 
-from gerar_cards import render
+from gerar_cards import render, laminas, texto_corrido
 from pagina_blog import criar_pagina
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
@@ -74,6 +74,7 @@ def eh_artigo(p):
 
 
 def legenda(p):
+    p = dict(p, texto=texto_corrido(p))
     if p.get("legenda"):
         return p["legenda"]
     if eh_artigo(p):
@@ -101,12 +102,12 @@ def disponivel(url, minutos):
     return False
 
 
-def url_publica(id_):
+def url_publica(nome):
     """Prefere o endereço do blog; se o site demorar a atualizar, usa o endereço bruto do GitHub."""
-    site = f"{SITE}/assets/cards/{id_}.jpg"
+    site = f"{SITE}/assets/cards/{nome}.jpg"
     if disponivel(site, 4):
         return site
-    bruto = f"https://raw.githubusercontent.com/emsintese/emsintese.github.io/main/assets/cards/{id_}.jpg"
+    bruto = f"https://raw.githubusercontent.com/emsintese/emsintese.github.io/main/assets/cards/{nome}.jpg"
     if disponivel(bruto, 2):
         return bruto
     sys.exit("A imagem não ficou disponível a tempo.")
@@ -142,7 +143,7 @@ def main():
 
     if modo != "publicar":
         for p in alvos:
-            render([(p, CARDS / f"{p['id']}.jpg")])
+            gerar_imagens(p)
             print(f"\nPost {p['id']}: {p['titulo']}\nLegenda:\n{legenda(p)}")
         if os.environ.get("IG_TOKEN"):
             print("Token OK. ID da conta do Instagram:", os.environ.get("IG_USER_ID") or id_da_conta(os.environ["IG_TOKEN"]))
@@ -155,24 +156,50 @@ def main():
         publicar_um(p, token, uid)
 
 
-def publicar_um(p, token, uid):
-    print(f"\nPost {p['id']}: {p['titulo']}")
-    arquivo = CARDS / f"{p['id']}.jpg"
-    render([(p, arquivo)])
-    git("add", str(arquivo))
-    git("commit", "-m", f"Card {p['id']}")
-    git("push")
-    url = url_publica(p["id"])
-    print("Imagem:", url)
+def gerar_imagens(p):
+    """Gera o card (ou as lâminas do carrossel). Devolve os nomes, sem extensão.
+    No carrossel, a 1ª lâmina também é salva como ID.jpg, que é a imagem usada no blog."""
+    ls = laminas(p)
+    if len(ls) == 1:
+        render([(ls[0], CARDS / f"{p['id']}.jpg")])
+        return [p["id"]]
+    nomes = [f"{p['id']}-{i}" for i in range(1, len(ls) + 1)]
+    render([(l, CARDS / f"{n}.jpg") for l, n in zip(ls, nomes)])
+    shutil.copyfile(CARDS / f"{nomes[0]}.jpg", CARDS / f"{p['id']}.jpg")
+    return nomes
 
-    cont = api("POST", f"{uid}/media", image_url=url, caption=legenda(p), access_token=token)["id"]
+
+def aguardar(cont, token):
     for _ in range(30):
         st = api("GET", cont, fields="status_code", access_token=token).get("status_code")
         if st == "FINISHED":
-            break
+            return
         if st in ("ERROR", "EXPIRED"):
-            sys.exit(f"O Instagram recusou a imagem (status {st}).")
+            sys.exit(f"O Instagram recusou a mídia (status {st}).")
         time.sleep(10)
+    sys.exit("O Instagram não terminou de processar a mídia a tempo.")
+
+
+def publicar_um(p, token, uid):
+    print(f"\nPost {p['id']}: {p['titulo']}")
+    nomes = gerar_imagens(p)
+    git("add", str(CARDS))
+    git("commit", "-m", f"Card {p['id']}")
+    git("push")
+    urls = [url_publica(n) for n in nomes]
+    print("Imagens:", *urls, sep="\n  ")
+
+    if len(urls) == 1:
+        cont = api("POST", f"{uid}/media", image_url=urls[0], caption=legenda(p), access_token=token)["id"]
+    else:  # carrossel: um contêiner por lâmina, depois o contêiner do carrossel
+        filhos = []
+        for u in urls:
+            c = api("POST", f"{uid}/media", image_url=u, is_carousel_item="true", access_token=token)["id"]
+            aguardar(c, token)
+            filhos.append(c)
+        cont = api("POST", f"{uid}/media", media_type="CAROUSEL", children=",".join(filhos),
+                   caption=legenda(p), access_token=token)["id"]
+    aguardar(cont, token)
     post = api("POST", f"{uid}/media_publish", creation_id=cont, access_token=token)
     print("Publicado no Instagram:", post.get("id"))
 
@@ -180,7 +207,7 @@ def publicar_um(p, token, uid):
         f.write(p["id"] + "\n")
     arquivos = [str(REGISTRO)]
     if not eh_artigo(p):  # o artigo já está no blog; a síntese ganha página própria
-        pagina = criar_pagina(p, HOJE)
+        pagina = criar_pagina(dict(p, texto=texto_corrido(p)), HOJE)
         print("Página no blog:", pagina.name)
         arquivos.append(str(pagina))
     git("add", *arquivos)

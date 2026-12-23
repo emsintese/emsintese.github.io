@@ -35,13 +35,13 @@ body{{width:1080px;height:1350px;background:var(--bg);color:var(--fg);
   justify-content:space-between;align-items:flex-end;gap:40px}}
 .fonte{{font-size:22px;line-height:1.45;color:var(--muted);max-width:700px}}
 .fonte b{{display:block;font-size:16px;letter-spacing:.2em;color:var(--ac);margin-bottom:6px}}
-.handle{{font-size:22px;font-weight:600;white-space:nowrap}}
+.handle{{font-size:22px;font-weight:600;white-space:nowrap}} .handle .n{{color:var(--ac);margin-right:18px}} .sem-titulo .titulo,.sem-titulo .regua{{display:none}}
 </style></head><body><div class="faixa"></div><div class="card">
 <div class="top"><div class="marca"><span class="em">Em</span><span class="s">Síntese</span><span class="p">.</span></div><div class="selo">{serie}</div></div>
-<div class="meio" id="m"><div class="regua"></div>
+<div class="meio {classe}" id="m"><div class="regua"></div>
 <div class="titulo">{titulo}</div>
 <div class="corpo"><p class="texto" id="t">{texto}</p></div></div>
-<div class="rodape"><div class="fonte"><b>{rotulo}</b>{fonte}</div><div class="handle">{handle}</div></div>
+<div class="rodape"><div class="fonte"><b>{rotulo}</b>{fonte}</div><div class="handle">{contador}{handle}</div></div>
 </div>
 <script>
 window.fit=function(){{const m=document.getElementById('m'),t=document.getElementById('t');let s=56;t.style.fontSize=s+'px';
@@ -60,8 +60,12 @@ def render(cards, tema="marinho_vermelho"):
             artigo = (r.get("serie") or "").strip().lower() == "artigo"
             if artigo:
                 r["serie"] = "Artigo"
-                r["fonte"] = "Texto completo em emsintese.github.io"
-            pg.set_content(TEMPLATE.format(handle=HANDLE, vars=vars_, extra=extra, rotulo="LEIA NO BLOG" if artigo else "FONTE",
+                if not r.get("rotulo"):
+                    r["fonte"] = "Texto completo em emsintese.github.io"
+            rotulo = r.get("rotulo") or ("LEIA NO BLOG" if artigo else "FONTE")
+            contador = f'<span class="n">{html.escape(r["contador"])}</span>' if r.get("contador") else ""
+            pg.set_content(TEMPLATE.format(handle=HANDLE, vars=vars_, extra=extra, rotulo=rotulo, contador=contador,
+                classe="sem-titulo" if r.get("continuacao") else "",
                 **{k: html.escape((r.get(k) or "").strip()) for k in ("serie", "titulo", "texto", "fonte")}),
                 wait_until="networkidle")
             pg.evaluate("document.fonts.ready.then(() => fit())")
@@ -70,11 +74,42 @@ def render(cards, tema="marinho_vermelho"):
             print("card:", destino)
         b.close()
 
+SEPARADOR = "||"  # na coluna Texto, separa as lâminas de um carrossel
+MAX_LAMINAS = 10
+
+
+def laminas(p):
+    """Divide um post em lâminas. Sem "||" no texto, devolve um card só (comportamento normal).
+    Com "||": a 1ª lâmina leva título e o primeiro trecho; as seguintes, só o texto;
+    a fonte (ou "Leia no blog", no artigo) fica na última; as anteriores pedem para arrastar."""
+    partes = [t.strip() for t in (p.get("texto") or "").split(SEPARADOR) if t.strip()]
+    if len(partes) <= 1:
+        return [dict(p, texto=partes[0] if partes else "")]
+    if len(partes) > MAX_LAMINAS:
+        raise ValueError(f"Post {p.get('id')}: {len(partes)} lâminas; o limite é {MAX_LAMINAS}.")
+    total, saida = len(partes), []
+    for i, trecho in enumerate(partes, 1):
+        l = dict(p, texto=trecho, contador=f"{i}/{total}", continuacao=i > 1)
+        if i < total:
+            l["rotulo"], l["fonte"] = "CONTINUA", "Arraste para o lado →"
+        saida.append(l)
+    return saida
+
+
+def texto_corrido(p):
+    """Texto sem os separadores, para legenda e blog."""
+    return " ".join(t.strip() for t in (p.get("texto") or "").split(SEPARADOR) if t.strip())
+
+
 def main(csv_path, out_dir, tema="marinho_vermelho"):
     out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     with open(csv_path, encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if r["status"].strip() == "pronto"]
-    render([(r, out / f"card-{r['id']}.png") for r in rows], tema)
+    itens = []
+    for r in rows:
+        ls = laminas(r)
+        itens += [(l, out / (f"card-{r['id']}.png" if len(ls) == 1 else f"card-{r['id']}-{i}.png")) for i, l in enumerate(ls, 1)]
+    render(itens, tema)
 
 if __name__ == "__main__":
     main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "marinho_vermelho")
