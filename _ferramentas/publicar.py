@@ -125,6 +125,8 @@ def main():
     print("Legenda:\n" + legenda(p))
 
     if modo != "publicar":
+        if os.environ.get("IG_TOKEN"):
+            print("Token OK. ID da conta do Instagram:", os.environ.get("IG_USER_ID") or id_da_conta(os.environ["IG_TOKEN"]))
         print("Modo teste: card gerado, nada foi publicado.")
         return
 
