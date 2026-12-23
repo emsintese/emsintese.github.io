@@ -69,9 +69,15 @@ def escolher(prontos):
     return sem_data[:1]
 
 
+def eh_artigo(p):
+    return (p.get("serie") or "").strip().lower() == "artigo"
+
+
 def legenda(p):
     if p.get("legenda"):
         return p["legenda"]
+    if eh_artigo(p):
+        return "\n\n".join([f"Artigo: {p['titulo']}", f"Em síntese: {p['texto']}", "Texto completo no blog (link na bio)."])
     partes = [p["titulo"], p["texto"], f"Fonte: {p['fonte']}"]
     if p.get("link"):
         partes.append("Texto completo no blog (link na bio).")
@@ -172,9 +178,12 @@ def publicar_um(p, token, uid):
 
     with REGISTRO.open("a") as f:
         f.write(p["id"] + "\n")
-    pagina = criar_pagina(p, HOJE)
-    print("Página no blog:", pagina.name)
-    git("add", str(REGISTRO), str(pagina))
+    arquivos = [str(REGISTRO)]
+    if not eh_artigo(p):  # o artigo já está no blog; a síntese ganha página própria
+        pagina = criar_pagina(p, HOJE)
+        print("Página no blog:", pagina.name)
+        arquivos.append(str(pagina))
+    git("add", *arquivos)
     git("commit", "-m", f"Registra publicação do post {p['id']} e cria a página no blog")
     git("push")
 

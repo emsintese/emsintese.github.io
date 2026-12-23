@@ -41,7 +41,7 @@ body{{width:1080px;height:1350px;background:var(--bg);color:var(--fg);
 <div class="meio" id="m"><div class="regua"></div>
 <div class="titulo">{titulo}</div>
 <div class="corpo"><p class="texto" id="t">{texto}</p></div></div>
-<div class="rodape"><div class="fonte"><b>FONTE</b>{fonte}</div><div class="handle">{handle}</div></div>
+<div class="rodape"><div class="fonte"><b>{rotulo}</b>{fonte}</div><div class="handle">{handle}</div></div>
 </div>
 <script>
 window.fit=function(){{const m=document.getElementById('m'),t=document.getElementById('t');let s=56;t.style.fontSize=s+'px';
@@ -56,7 +56,12 @@ def render(cards, tema="marinho_vermelho"):
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1080, "height": 1350})
         for r, destino in cards:
-            pg.set_content(TEMPLATE.format(handle=HANDLE, vars=vars_, extra=extra,
+            r = dict(r)
+            artigo = (r.get("serie") or "").strip().lower() == "artigo"
+            if artigo:
+                r["serie"] = "Artigo"
+                r["fonte"] = "Texto completo em emsintese.github.io"
+            pg.set_content(TEMPLATE.format(handle=HANDLE, vars=vars_, extra=extra, rotulo="LEIA NO BLOG" if artigo else "FONTE",
                 **{k: html.escape((r.get(k) or "").strip()) for k in ("serie", "titulo", "texto", "fonte")}),
                 wait_until="networkidle")
             pg.evaluate("document.fonts.ready.then(() => fit())")
