@@ -94,6 +94,12 @@ def url_publica(id_):
 
 def main():
     modo = os.environ.get("MODO", "teste")
+    if not os.environ.get("SHEET_CSV_URL"):
+        print("Segredo SHEET_CSV_URL ainda não configurado. Nada a fazer.")
+        return
+    if modo == "publicar" and not (os.environ.get("IG_TOKEN") and os.environ.get("IG_USER_ID")):
+        print("Segredos IG_TOKEN/IG_USER_ID ainda não configurados. Nada a fazer.")
+        return
     feitos = set(REGISTRO.read_text().split()) if REGISTRO.exists() else set()
     fila = [p for p in ler_planilha()
             if p.get("status") == "pronto" and p.get("id") and p["id"] not in feitos and data_ok(p.get("data"))]
