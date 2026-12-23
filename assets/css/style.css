@@ -35,14 +35,17 @@ blockquote{margin:20px 0;padding-left:16px;border-left:2px solid var(--linha);co
   background:repeating-linear-gradient(135deg,rgba(244,241,234,.035) 0 1px,transparent 1px 14px);pointer-events:none}
 .banner::after{content:"§";position:absolute;right:-10px;top:50%;transform:translateY(-58%);
   font-family:'Crimson Text',serif;font-size:300px;line-height:1;color:rgba(244,241,234,.06);pointer-events:none}
-.banner-in{position:relative;z-index:1;text-align:center;padding-top:52px;padding-bottom:40px}
-.banner-marca{display:inline-block;color:#F4F1EA;text-decoration:none;font-weight:600;font-size:2.3rem;letter-spacing:.32em;margin-right:-.32em}
-.banner-regua{display:block;width:64px;height:2px;background:#B83A3A;margin:16px auto 14px}
-.banner-slogan{margin:0;font-style:italic;font-size:1.15rem;color:#D5D2CA;letter-spacing:.02em}
+.banner-in{position:relative;z-index:1;padding-top:46px;padding-bottom:38px}
+.verbete{display:inline-block;color:#F4F1EA;text-decoration:none}
+.verbete-em{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:.75rem;letter-spacing:.35em;color:#C9A96E;margin-bottom:2px}
+.verbete-palavra{display:block;font-weight:600;font-size:3.4rem;line-height:1}
+.verbete-palavra .ponto{color:#B83A3A}
+.verbete-def{display:block;font-style:italic;font-size:1.1rem;color:#D5D2CA;margin-top:10px}
+.verbete-def i{color:#C9A96E}
 .menu{position:relative;z-index:1;border-top:1px solid rgba(244,241,234,.14);background:rgba(0,0,0,.12)}
-.menu-in{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;padding-top:13px;padding-bottom:13px;
+.menu-in{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px 26px;padding-top:13px;padding-bottom:13px;
   font-family:Inter,sans-serif;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
 .menu a{color:#D5D2CA;text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
 .menu a:hover{color:#fff;border-bottom-color:#B83A3A}
-@media(max-width:520px){.banner-in{padding-top:38px;padding-bottom:30px}.banner-marca{font-size:1.6rem}
+@media(max-width:520px){.banner-in{padding-top:38px;padding-bottom:30px}.verbete-palavra{font-size:2.6rem}
   .banner::after{font-size:200px}.menu-in{gap:6px 16px}}

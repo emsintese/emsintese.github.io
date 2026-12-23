@@ -23,7 +23,7 @@ body{{width:1080px;height:1350px;background:var(--bg);color:var(--fg);
   font-family:'Inter',sans-serif;}}
 .card{{position:absolute;inset:0;padding:96px 96px 88px;display:flex;flex-direction:column}}
 .top{{display:flex;justify-content:space-between;align-items:center}}
-.marca{{font-family:'Crimson Text',serif;font-size:34px;letter-spacing:.32em;font-weight:600}}
+.marca{{font-family:'Crimson Text',serif;font-size:44px;line-height:1}} .marca .em{{font-weight:400;color:var(--muted)}} .marca .s{{font-weight:700}} .marca .p{{color:var(--ac);font-weight:700}}
 .selo{{font-size:20px;letter-spacing:.22em;text-transform:uppercase;color:var(--ac);
   border:2px solid var(--ac);padding:10px 18px;font-weight:600}}
 .meio{{flex:1;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:40px 0}}
@@ -37,7 +37,7 @@ body{{width:1080px;height:1350px;background:var(--bg);color:var(--fg);
 .fonte b{{display:block;font-size:16px;letter-spacing:.2em;color:var(--ac);margin-bottom:6px}}
 .handle{{font-size:22px;font-weight:600;white-space:nowrap}}
 </style></head><body><div class="faixa"></div><div class="card">
-<div class="top"><div class="marca">EM SÍNTESE</div><div class="selo">{serie}</div></div>
+<div class="top"><div class="marca"><span class="em">Em</span><span class="s">Síntese</span><span class="p">.</span></div><div class="selo">{serie}</div></div>
 <div class="meio" id="m"><div class="regua"></div>
 <div class="titulo">{titulo}</div>
 <div class="corpo"><p class="texto" id="t">{texto}</p></div></div>
