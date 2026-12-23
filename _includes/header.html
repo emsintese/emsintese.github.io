@@ -1,9 +1,13 @@
-<header class="topo">
-  <div class="wrap topo-in">
-    <a class="marca" href="{{ '/' | relative_url }}">EM SÍNTESE</a>
-    <nav>
+<header class="banner">
+  <div class="banner-in wrap">
+    <a class="banner-marca" href="{{ '/' | relative_url }}">EM SÍNTESE</a>
+    <span class="banner-regua"></span>
+    <p class="banner-slogan">{{ site.description }}</p>
+  </div>
+  <nav class="menu">
+    <div class="wrap menu-in">
       {% for a in site.areas %}<a href="{{ '/areas/' | append: a.slug | append: '/' | relative_url }}">{{ a.nome }}</a>{% endfor %}
       <a href="{{ '/sobre/' | relative_url }}">Sobre</a>
-    </nav>
-  </div>
+    </div>
+  </nav>
 </header>

@@ -4,15 +4,7 @@ html{font-size:18px}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:'Crimson Text',Georgia,serif;line-height:1.6}
 a{color:var(--marinho)}
 .wrap{max-width:720px;margin:0 auto;padding:0 22px}
-.topo{background:var(--marinho);color:#F4F1EA}
-.topo-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-top:18px;padding-bottom:18px}
-.marca{color:#F4F1EA;text-decoration:none;letter-spacing:.3em;font-weight:600;font-size:1.05rem}
-.topo nav{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:Inter,sans-serif;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
-.topo nav a{color:#D5D2CA;text-decoration:none}
-.topo nav a:hover{color:#fff}
-main{padding-top:40px;padding-bottom:60px}
-.intro h1{font-size:2.1rem;line-height:1.15;margin:0 0 6px}
-.intro p{color:var(--muted);margin:0 0 22px}
+main.wrap{padding-top:40px;padding-bottom:60px}
 #busca{width:100%;padding:12px 14px;font:inherit;font-size:1rem;border:1px solid var(--linha);background:#fff;border-radius:3px}
 #busca:focus{outline:2px solid var(--marinho);outline-offset:-1px}
 .sec{font-family:Inter,sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);margin:40px 0 8px}
@@ -36,3 +28,21 @@ blockquote{margin:20px 0;padding-left:16px;border-left:2px solid var(--linha);co
 .rodape{border-top:1px solid var(--linha);font-family:Inter,sans-serif;font-size:.75rem;color:var(--muted);padding:20px 0}
 .aviso{font-size:.68rem}
 @media(max-width:520px){html{font-size:17px}.intro h1{font-size:1.75rem}.post h1{font-size:1.8rem}}
+
+/* Banner */
+.banner{position:relative;background:var(--marinho);color:#F4F1EA;border-top:4px solid var(--ac);overflow:hidden}
+.banner::before{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(135deg,rgba(244,241,234,.035) 0 1px,transparent 1px 14px);pointer-events:none}
+.banner::after{content:"§";position:absolute;right:-10px;top:50%;transform:translateY(-58%);
+  font-family:'Crimson Text',serif;font-size:300px;line-height:1;color:rgba(244,241,234,.06);pointer-events:none}
+.banner-in{position:relative;z-index:1;text-align:center;padding-top:52px;padding-bottom:40px}
+.banner-marca{display:inline-block;color:#F4F1EA;text-decoration:none;font-weight:600;font-size:2.3rem;letter-spacing:.32em;margin-right:-.32em}
+.banner-regua{display:block;width:64px;height:2px;background:#B83A3A;margin:16px auto 14px}
+.banner-slogan{margin:0;font-style:italic;font-size:1.15rem;color:#D5D2CA;letter-spacing:.02em}
+.menu{position:relative;z-index:1;border-top:1px solid rgba(244,241,234,.14);background:rgba(0,0,0,.12)}
+.menu-in{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;padding-top:13px;padding-bottom:13px;
+  font-family:Inter,sans-serif;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+.menu a{color:#D5D2CA;text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
+.menu a:hover{color:#fff;border-bottom-color:#B83A3A}
+@media(max-width:520px){.banner-in{padding-top:38px;padding-bottom:30px}.banner-marca{font-size:1.6rem}
+  .banner::after{font-size:200px}.menu-in{gap:6px 16px}}
