@@ -3,6 +3,7 @@ layout: default
 ---
 <section class="intro">
   <input id="busca" type="search" placeholder="Buscar por tema, tribunal, informativo…" autocomplete="off">
+  {% include filtro.html %}
 </section>
 <div id="resultados"></div>
 <div id="todos">
@@ -13,14 +14,16 @@ layout: default
 (function(){
   var q=document.getElementById('busca'),res=document.getElementById('resultados'),todos=document.getElementById('todos'),idx=null;
   function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+  function esc(s){return (s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   q.addEventListener('input',function(){
     var v=norm(q.value.trim());
     if(!v){res.innerHTML='';todos.style.display='';return}
     function go(){
       var termos=v.split(/\s+/);
-      var hits=idx.filter(function(p){var h=norm(p.title+' '+p.resumo+' '+p.area+' '+p.texto);return termos.every(function(t){return h.indexOf(t)>-1})});
+      var hits=idx.filter(function(p){var h=norm(p.title+' '+p.resumo+' '+p.area+' '+p.texto+' '+p.fontes);return termos.every(function(t){return h.indexOf(t)>-1})});
       todos.style.display='none';
-      res.innerHTML=hits.length?'<ul class="lista">'+hits.map(function(p){return '<li><a class="item" href="'+p.url+'"><span class="meta">'+p.area+' · '+p.data+'</span><span class="t">'+p.title+'</span>'+(p.resumo?'<span class="r">'+p.resumo+'</span>':'')+'</a></li>'}).join('')+'</ul>':'<p class="vazio">Nada encontrado.</p>';
+      res.innerHTML=hits.length?'<ul class="lista">'+hits.map(function(p){var art=p.tipo==='artigo';return '<li data-tipo="'+p.tipo+'"><a class="item" href="'+p.url+'"><span class="meta"><span class="tag tag-'+p.tipo+'">'+(art?'Artigo':'Síntese')+'</span>'+esc(p.area)+' · '+p.data+'</span><span class="t">'+(art?'Artigo: ':'')+esc(p.title)+'</span>'+(p.resumo?'<span class="r">'+esc(p.resumo)+'</span>':'')+'</a></li>'}).join('')+'</ul><p class="vazio filtro-vazio" hidden>Nada nesta seleção.</p>':'<p class="vazio">Nada encontrado.</p>';
+      if(window.aplicarFiltro) aplicarFiltro();
     }
     if(idx)go();else fetch('{{ "/busca.json" | relative_url }}').then(function(r){return r.json()}).then(function(d){idx=d;go()});
   });

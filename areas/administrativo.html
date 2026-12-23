@@ -4,5 +4,6 @@ title: Administrativo
 permalink: /areas/administrativo/
 ---
 <h1 class="sec-t">Administrativo</h1>
+{% include filtro.html %}
 {% assign ps = site.categories["administrativo"] %}
 {% if ps %}{% include lista.html posts=ps %}{% else %}<p class="vazio">Ainda não há textos nesta área.</p>{% endif %}

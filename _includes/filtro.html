@@ -1,0 +1,24 @@
+<div class="filtro" role="group" aria-label="Filtrar por tipo">
+  <button type="button" data-f="todos" class="on">Todos</button>
+  <button type="button" data-f="sintese">Sínteses</button>
+  <button type="button" data-f="artigo">Artigos</button>
+</div>
+<script>
+(function(){
+  var atual='todos';
+  window.aplicarFiltro=function(){
+    document.querySelectorAll('.lista').forEach(function(ul){
+      var vis=0;
+      ul.querySelectorAll('li').forEach(function(li){var ok=atual==='todos'||li.dataset.tipo===atual;li.hidden=!ok;if(ok)vis++;});
+      var v=ul.nextElementSibling; if(v&&v.classList.contains('filtro-vazio')) v.hidden=vis>0||!ul.children.length;
+    });
+  };
+  document.querySelectorAll('.filtro button').forEach(function(b){
+    b.addEventListener('click',function(){
+      atual=b.dataset.f;
+      document.querySelectorAll('.filtro button').forEach(function(x){x.classList.toggle('on',x===b)});
+      aplicarFiltro();
+    });
+  });
+})();
+</script>

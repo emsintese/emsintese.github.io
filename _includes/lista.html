@@ -1,12 +1,13 @@
 <ul class="lista">
 {% for post in include.posts %}
-  <li>
-    {% assign area = site.areas | where: "slug", post.categories.first | first %}
+  {% assign area = site.areas | where: "slug", post.categories.first | first %}
+  <li data-tipo="{{ post.tipo }}">
     <a class="item" href="{{ post.url | relative_url }}">
-      <span class="meta">{{ area.nome }} · {{ post.date | date: "%d/%m/%Y" }}</span>
-      <span class="t">{{ post.title }}</span>
+      <span class="meta"><span class="tag tag-{{ post.tipo }}">{% if post.tipo == "sintese" %}Síntese{% else %}Artigo{% endif %}</span>{{ area.nome }} · {{ post.date | date: "%d/%m/%Y" }}</span>
+      <span class="t">{% if post.tipo == "artigo" %}Artigo: {% endif %}{{ post.title }}</span>
       {% if post.resumo %}<span class="r">{{ post.resumo }}</span>{% endif %}
     </a>
   </li>
 {% endfor %}
 </ul>
+<p class="vazio filtro-vazio" hidden>Nada nesta seleção.</p>

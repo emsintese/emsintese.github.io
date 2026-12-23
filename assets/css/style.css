@@ -50,3 +50,14 @@ blockquote{margin:20px 0;padding-left:16px;border-left:2px solid var(--linha);co
 .menu a:hover{color:#fff;border-bottom-color:#B83A3A}
 @media(max-width:520px){.banner-in{padding-top:38px;padding-bottom:30px}.verbete-palavra{font-size:2.6rem}
   .banner::after{font-size:200px}.menu-in{gap:0 16px;font-size:.64rem;letter-spacing:.08em;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:30px}}
+
+/* Tipos e filtro */
+.tag{display:inline-block;font-size:.6rem;letter-spacing:.12em;padding:2px 6px;margin-right:8px;border:1px solid currentColor;border-radius:2px;vertical-align:1px}
+.tag-sintese{color:var(--marinho)}
+.tag-artigo{color:var(--ac)}
+.filtro{display:flex;gap:8px;margin-top:14px}
+.filtro button{font-family:Inter,sans-serif;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--muted);border:1px solid var(--linha);padding:7px 12px;border-radius:2px;cursor:pointer}
+.filtro button.on{background:var(--marinho);border-color:var(--marinho);color:#fff}
+.sec-t + .filtro{margin:0 0 18px}
+.card-img{margin:28px 0 0}
+.card-img img{width:100%;max-width:440px;display:block;border:1px solid var(--linha)}

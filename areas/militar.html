@@ -4,5 +4,6 @@ title: Militar
 permalink: /areas/militar/
 ---
 <h1 class="sec-t">Militar</h1>
+{% include filtro.html %}
 {% assign ps = site.categories["militar"] %}
 {% if ps %}{% include lista.html posts=ps %}{% else %}<p class="vazio">Ainda não há textos nesta área.</p>{% endif %}

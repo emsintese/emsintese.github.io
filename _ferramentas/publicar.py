@@ -10,6 +10,7 @@ import csv, io, json, os, pathlib, subprocess, sys, time, urllib.parse, urllib.r
 from datetime import datetime, timezone, timedelta
 
 from gerar_cards import render
+from pagina_blog import criar_pagina
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 CARDS = RAIZ / "assets" / "cards"
@@ -151,8 +152,10 @@ def main():
 
     with REGISTRO.open("a") as f:
         f.write(p["id"] + "\n")
-    git("add", str(REGISTRO))
-    git("commit", "-m", f"Registra publicação do post {p['id']}")
+    pagina = criar_pagina(p, HOJE)
+    print("Página no blog:", pagina.name)
+    git("add", str(REGISTRO), str(pagina))
+    git("commit", "-m", f"Registra publicação do post {p['id']} e cria a página no blog")
     git("push")
 
 

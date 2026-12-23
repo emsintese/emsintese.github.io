@@ -18,3 +18,6 @@ areas:
   - { slug: militar, nome: Militar }
   - { slug: outros, nome: Outros }
 exclude: [README.md]
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, tipo: artigo }
