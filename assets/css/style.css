@@ -63,3 +63,11 @@ blockquote{margin:20px 0;padding-left:16px;border-left:2px solid var(--linha);co
 .card-img img{width:100%;max-width:440px;display:block;border:1px solid var(--linha)}
 .post blockquote{font-size:.92rem;line-height:1.5;background:#fff;border-left:3px solid var(--marinho);padding:14px 18px;margin:22px 0 22px 0}
 .post blockquote p{margin:0}
+
+/* Compartilhar */
+.compartilhar{border-top:1px solid var(--linha);margin-top:40px}
+.post .compartilhar h2{font-family:Inter,sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);margin:20px 0 12px}
+.comp-botoes{display:flex;flex-wrap:wrap;gap:8px}
+.comp-botoes a,.comp-botoes button{font-family:Inter,sans-serif;font-size:.75rem;font-weight:500;line-height:1.4;color:var(--marinho);background:#fff;border:1px solid var(--linha);border-radius:2px;padding:11px 15px;text-decoration:none;cursor:pointer}
+.comp-botoes a:hover,.comp-botoes button:hover{background:var(--marinho);border-color:var(--marinho);color:#fff}
+.comp-botoes [hidden]{display:none}

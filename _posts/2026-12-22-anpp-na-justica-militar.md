@@ -8,4 +8,6 @@ resumo: "Em adequação ao entendimento do Supremo Tribunal Federal, o acordo de
 fontes:
   - "STJ · 6ª Turma · HC 988.351/MG · j. 05/08/2025 · Informativo 858"
 card: /assets/cards/001.jpg
+description: "Em adequação ao entendimento do Supremo Tribunal Federal, o acordo de não persecução penal é aplicável aos crimes julgados pela Justiça Militar."
+image: /assets/cards/001.jpg
 ---

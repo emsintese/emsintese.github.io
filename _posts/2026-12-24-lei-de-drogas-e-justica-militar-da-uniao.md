@@ -8,4 +8,6 @@ resumo: "Tendo em vista a especialidade da legislação militar, a Lei nº 11.34
 fontes:
   - "STM · Súmula 14"
 card: /assets/cards/006.jpg
+description: "Tendo em vista a especialidade da legislação militar, a Lei nº 11.343/2006, que instituiu o Sistema Nacional de Políticas Públicas sobre Drogas, não se aplica à Justiça Militar da União."
+image: /assets/cards/006.jpg
 ---

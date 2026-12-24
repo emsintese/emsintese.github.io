@@ -1,0 +1,38 @@
+{% comment %} Links simples, sem script de terceiros: nenhuma rede social rastreia o leitor. {% endcomment %}
+{% assign url_abs = page.url | absolute_url %}
+{% capture titulo %}{% if page.tipo == "artigo" %}Artigo: {% endif %}{{ page.title }}{% endcapture %}
+{% assign u = url_abs | url_encode %}
+{% assign t = titulo | url_encode | replace: "+", "%20" %}
+<section class="compartilhar" aria-label="Compartilhar" data-url="{{ url_abs }}" data-titulo="{{ titulo | escape }}">
+  <h2>Compartilhar</h2>
+  <div class="comp-botoes">
+    <a href="https://wa.me/?text=%2A{{ t }}%2A%0A{{ u }}" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ u }}" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://t.me/share/url?url={{ u }}&amp;text={{ t }}" target="_blank" rel="noopener">Telegram</a>
+    <a href="https://twitter.com/intent/tweet?url={{ u }}&amp;text={{ t }}" target="_blank" rel="noopener">X</a>
+    <button type="button" data-acao="copiar" aria-live="polite">Copiar link</button>
+    <button type="button" data-acao="mais" hidden>Mais opções</button>
+  </div>
+</section>
+<script>
+(function(){
+  var s=document.querySelector('.compartilhar'),url=s.dataset.url,titulo=s.dataset.titulo;
+  var copiar=s.querySelector('[data-acao=copiar]'),mais=s.querySelector('[data-acao=mais]'),espera;
+  function aviso(txt){copiar.textContent=txt;clearTimeout(espera);espera=setTimeout(function(){copiar.textContent='Copiar link'},2000)}
+  function reserva(){
+    var c=document.createElement('textarea'),ok=false;
+    c.value=url;c.setAttribute('readonly','');c.style.cssText='position:fixed;top:0;opacity:0';
+    document.body.appendChild(c);c.select();
+    try{ok=document.execCommand('copy')}catch(e){}
+    c.remove();copiar.focus();aviso(ok?'Link copiado':'Não foi possível copiar');
+  }
+  copiar.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){aviso('Link copiado')},reserva);
+    else reserva();
+  });
+  if(navigator.share){
+    mais.hidden=false;
+    mais.addEventListener('click',function(){navigator.share({title:titulo,url:url}).catch(function(){})});
+  }
+})();
+</script>

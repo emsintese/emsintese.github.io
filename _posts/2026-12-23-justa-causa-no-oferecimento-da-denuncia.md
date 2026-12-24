@@ -8,6 +8,8 @@ fontes:
   - "BRASIL. Superior Tribunal de Justiça (6. Turma). Habeas Corpus nº 734.709/RJ. Relator: Ministro Rogerio Schietti Cruz. Brasília, DF, 7 jun. 2022."
   - "BRASIL. Supremo Tribunal Federal (1. Turma). Agravo Regimental no Habeas Corpus nº 193.254. Relator: Ministro Alexandre de Moraes. Brasília, DF, 7 dez. 2020. **Diário da Justiça Eletrônico**, Brasília, DF, n. 290, 11 dez. 2020."
   - "LIMA, Renato Brasileiro de. **Manual de processo penal**: volume único. 8. ed. rev., ampl. e atual. Salvador: JusPodivm, 2020."
+description: "Justa causa é a existência de prova de materialidade e indícios mínimos de autoria de que determinada pessoa foi autora de uma infração penal (lastro probatório mínimo)."
+image: /assets/cards/030.jpg
 ---
 
 No dia a dia forense muito se fala sobre a “justa causa” para oferecimento de denúncia no processo penal. Mas afinal, você sabe, de forma simples e objetiva, o que é a tão invocada “justa causa”?

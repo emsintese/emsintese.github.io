@@ -8,4 +8,6 @@ resumo: "A Justiça Militar é incompetente para processar e julgar crime cometi
 fontes:
   - "STJ · 5ª Turma · HC 764.059/SP · j. 07/02/2023 · Informativo 763"
 card: /assets/cards/002.jpg
+description: "A Justiça Militar é incompetente para processar e julgar crime cometido por policial militar que, ainda que esteja na ativa, pratica a conduta ilícita fora do horário de serviço, em contexto dissociado do exercício regular de sua função e em lugar não vinculado à Administração Militar."
+image: /assets/cards/002.jpg
 ---

@@ -8,6 +8,7 @@ fontes:
   - "STJ, 5ª Turma, HC 993.294/MG, j. 05/08/2025 (Informativo 857)."
   - "STF, 2ª Turma, HC 232.254/PE, Rel. Min. Edson Fachin, j. 29/04/2024."
   - "STM, Súmula 18."
+description: "O acordo de não persecução penal é aplicável aos crimes julgados pela Justiça Militar (STJ, Informativo 858)."
 ---
 
 ## A tese
