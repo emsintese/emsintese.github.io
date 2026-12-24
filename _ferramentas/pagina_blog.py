@@ -38,7 +38,6 @@ def criar_pagina(p, data, hora="11:17:00"):
         f"resumo: {json.dumps(p['texto'], ensure_ascii=False)}",
         "fontes:",
         f"  - {json.dumps(p['fonte'], ensure_ascii=False)}",
-        f"card: /assets/cards/{p['id']}.jpg",
         # prévia mostrada ao compartilhar o link (WhatsApp, Facebook etc.)
         f"description: {json.dumps(p['texto'], ensure_ascii=False)}",
         f"image: /assets/cards/{p['id']}.jpg",

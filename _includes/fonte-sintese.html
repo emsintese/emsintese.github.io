@@ -1,0 +1,33 @@
+{% comment %}
+Fonte no padrão "Tribunal · Turma · Processo · Relator · j. data · Informativo/Tema".
+Órgão e processo vão em destaque; relator, data, tema e informativo, na linha menor.
+Se a mesma fonte trouxer um segundo julgado do tribunal, ele começa em nova linha.
+{% endcomment %}
+<section class="fonte-sintese" aria-label="Fonte">
+  <h2>Fonte</h2>
+  {% for f in include.fontes %}
+  {% assign partes = f | split: " · " %}
+  <div class="julgado">
+    {% if partes.size > 1 %}
+    <span class="tribunal">{{ partes[0] | escape }}</span>
+    <div class="julgado-dados">
+      {%- assign linha = "" -%}
+      {%- for p in partes offset: 1 -%}
+        {%- assign inicio = p | split: " " | first -%}
+        {%- assign tipo = "processo" -%}
+        {%- if "j. DJ DJe Rel. Red. Relator Relatora Tema Informativo" contains inicio -%}{%- assign tipo = "detalhe" -%}{%- endif -%}
+        {%- if linha == "detalhe" and tipo == "processo" -%}
+          {%- unless p contains "Turma" or p contains "Seção" or p contains "Plenário" or p contains "Pleno" or p contains "Corte Especial" -%}{%- assign tipo = "detalhe" -%}{%- endunless -%}
+        {%- endif -%}
+        {%- if tipo != linha -%}{%- if linha != "" -%}</p>{%- endif -%}<p class="julgado-{{ tipo }}">{%- else %} · {% endif -%}
+        <span>{{ p | escape }}</span>
+        {%- assign linha = tipo -%}
+      {%- endfor -%}
+      </p>
+    </div>
+    {% else %}
+    <p class="julgado-processo">{{ f | escape }}</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>

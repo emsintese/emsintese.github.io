@@ -59,8 +59,6 @@ blockquote{margin:20px 0;padding-left:16px;border-left:2px solid var(--linha);co
 .filtro button{font-family:Inter,sans-serif;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--muted);border:1px solid var(--linha);padding:7px 12px;border-radius:2px;cursor:pointer}
 .filtro button.on{background:var(--marinho);border-color:var(--marinho);color:#fff}
 .sec-t + .filtro{margin:0 0 18px}
-.card-img{margin:28px 0 0}
-.card-img img{width:100%;max-width:440px;display:block;border:1px solid var(--linha)}
 .post blockquote{font-size:.92rem;line-height:1.5;background:#fff;border-left:3px solid var(--marinho);padding:14px 18px;margin:22px 0 22px 0}
 .post blockquote p{margin:0}
 
@@ -74,3 +72,19 @@ blockquote{margin:20px 0;padding-left:16px;border-left:2px solid var(--linha);co
 .comp-botoes svg.traco{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .comp-botoes [hidden]{display:none}
 .comp-aviso{position:absolute;right:0;top:18px;font-family:Inter,sans-serif;font-size:.75rem;color:var(--muted)}
+
+/* Fonte da síntese */
+.post .fonte-sintese h2{font-family:Inter,sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);margin:0 0 10px}
+.julgado{display:flex;align-items:center;gap:18px;padding:14px 0;border-top:1px solid var(--linha)}
+.julgado:last-child{border-bottom:1px solid var(--linha)}
+.julgado p{margin:0}
+.tribunal{flex:none;max-width:40%;font-size:1.5rem;font-weight:700;line-height:1.1;color:var(--marinho);padding-right:18px;border-right:1px solid var(--linha)}
+.julgado-processo{font-size:1.1rem;font-weight:600;line-height:1.35}
+.julgado-detalhe{font-family:Inter,sans-serif;font-size:.75rem;line-height:1.6;color:var(--muted)}
+.julgado-detalhe + .julgado-processo{margin-top:8px}
+.fonte-sintese + .compartilhar{border-top:0;margin-top:28px}
+
+/* Na síntese, a tese é o conteúdo principal da página */
+.post-sintese .sintese{font-size:1.4rem;line-height:1.5;padding:22px 26px;margin-bottom:36px}
+.post-sintese .sintese span{font-size:.7rem;margin-bottom:8px}
+@media(max-width:520px){.post-sintese .sintese{font-size:1.28rem;padding:18px 20px}}
