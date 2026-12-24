@@ -65,9 +65,12 @@ blockquote{margin:20px 0;padding-left:16px;border-left:2px solid var(--linha);co
 .post blockquote p{margin:0}
 
 /* Compartilhar */
-.compartilhar{border-top:1px solid var(--linha);margin-top:40px}
+.compartilhar{position:relative;border-top:1px solid var(--linha);margin-top:40px}
 .post .compartilhar h2{font-family:Inter,sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);margin:20px 0 12px}
-.comp-botoes{display:flex;flex-wrap:wrap;gap:8px}
-.comp-botoes a,.comp-botoes button{font-family:Inter,sans-serif;font-size:.75rem;font-weight:500;line-height:1.4;color:var(--marinho);background:#fff;border:1px solid var(--linha);border-radius:2px;padding:11px 15px;text-decoration:none;cursor:pointer}
-.comp-botoes a:hover,.comp-botoes button:hover{background:var(--marinho);border-color:var(--marinho);color:#fff}
+.comp-botoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:-11px}
+.comp-botoes a,.comp-botoes button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;color:var(--marinho);background:none;border:0;border-radius:2px;cursor:pointer}
+.comp-botoes a:hover,.comp-botoes button:hover{color:var(--ac)}
+.comp-botoes svg{width:22px;height:22px;fill:currentColor}
+.comp-botoes svg.traco{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .comp-botoes [hidden]{display:none}
+.comp-aviso{position:absolute;right:0;top:18px;font-family:Inter,sans-serif;font-size:.75rem;color:var(--muted)}
