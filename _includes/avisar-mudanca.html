@@ -1,17 +1,29 @@
 {% comment %}
-O leitor avisa que o entendimento mudou pela mensagem direta do Instagram.
-O link do Instagram não leva texto pronto; por isso a mensagem é copiada no clique, para colar na conversa.
+O leitor avisa que o entendimento mudou. As respostas caem no Google Forms (endereço em _config.yml, avisos).
+Os nomes entry.* são os códigos das perguntas; se uma pergunta for apagada e refeita lá, o código muda aqui.
 {% endcomment %}
-{% capture msg %}Olá! Acho que este entendimento mudou: {{ page.title }} ({{ page.url | absolute_url }}). Julgado ou lei mais recente: {% endcapture %}
-<div class="avisar">
-  <p><strong>O entendimento mudou?</strong> <a href="https://ig.me/m/{{ site.instagram }}" target="_blank" rel="noopener" data-msg="{{ msg | escape }}">Avise por mensagem no Instagram</a></p>
-  <p class="avisar-nota" role="status">A mensagem já vai copiada: é só colar na conversa.</p>
-</div>
+<details class="avisar">
+  <summary>O entendimento mudou? Avise</summary>
+  <form action="{{ site.avisos }}/formResponse" method="post">
+    <input type="hidden" name="entry.1547695674" value="{{ page.title | escape }} | {{ page.url | absolute_url }}">
+    <label for="av-mudou">O que mudou?</label>
+    <textarea id="av-mudou" name="entry.183496738" rows="3" maxlength="1500" required></textarea>
+    <label for="av-fonte">Julgado ou lei mais recente <span>(se souber)</span></label>
+    <input id="av-fonte" type="text" name="entry.1308344208" maxlength="300">
+    <button type="submit">Enviar aviso</button>
+    <p class="avisar-nota">O envio é anônimo. O aviso será conferido na fonte antes de qualquer alteração.</p>
+  </form>
+  <p class="avisar-fim" role="status"></p>
+</details>
 <script>
 (function(){
-  var a=document.querySelector('.avisar a'),n=document.querySelector('.avisar-nota');
-  a.addEventListener('click',function(){
-    copiarTexto(a.dataset.msg,a,function(ok){n.textContent=ok?'Mensagem copiada. Cole na conversa e, se souber, indique o julgado ou a lei.':'Não foi possível copiar. Na mensagem, diga qual é o texto e, se souber, o julgado ou a lei.'});
+  var d=document.querySelector('.avisar'),f=d.querySelector('form'),b=f.querySelector('button'),fim=d.querySelector('.avisar-fim');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();b.disabled=true;fim.textContent='Enviando…';
+    // no-cors: o Google não devolve a confirmação ao site; só uma falha de conexão é percebida aqui.
+    fetch(f.action,{method:'POST',mode:'no-cors',credentials:'omit',body:new URLSearchParams(new FormData(f))}).then(function(){
+      f.hidden=true;fim.textContent='Aviso enviado. Obrigado por ajudar a manter o conteúdo atualizado.';
+    },function(){b.disabled=false;fim.textContent='Não foi possível enviar. Verifique a conexão e tente de novo.'});
   });
 })();
 </script>

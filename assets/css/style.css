@@ -107,7 +107,16 @@ blockquote{margin:20px 0;padding-left:16px;border-left:2px solid var(--linha);co
 .veja .item{padding:14px 0}
 
 /* Aviso do leitor: entendimento mudou */
-.avisar{margin-top:28px;font-family:Inter,sans-serif;font-size:.8rem;line-height:1.6}
-.avisar p{margin:0}
-.avisar a{display:inline-block;padding:6px 0;color:var(--ac)}
-.avisar .avisar-nota{font-size:.75rem;color:var(--muted)}
+.avisar{margin-top:24px;font-family:Inter,sans-serif;font-size:.8rem;line-height:1.6}
+.avisar summary{display:inline-block;padding:9px 0;color:var(--ac);text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}
+.avisar summary::-webkit-details-marker{display:none}
+.avisar form{background:#fff;border:1px solid var(--linha);border-radius:3px;padding:16px 18px;margin-top:6px}
+.avisar label{display:block;font-weight:600;margin-bottom:5px}
+.avisar label span{font-weight:400;color:var(--muted)}
+.avisar textarea,.avisar input[type=text]{display:block;width:100%;margin-bottom:14px;padding:10px 12px;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--linha);border-radius:3px;resize:vertical}
+.avisar textarea:focus,.avisar input:focus{outline:2px solid var(--marinho);outline-offset:-1px}
+.avisar button{min-height:44px;padding:0 18px;font:inherit;font-weight:500;color:#fff;background:var(--marinho);border:0;border-radius:2px;cursor:pointer}
+.avisar button:disabled{opacity:.6}
+.avisar .avisar-nota{margin:12px 0 0;font-size:.72rem;color:var(--muted)}
+.avisar .avisar-fim{margin:8px 0 0}
+.avisar .avisar-fim:empty{display:none}
