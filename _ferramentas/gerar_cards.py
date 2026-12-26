@@ -6,14 +6,17 @@ from playwright.sync_api import sync_playwright
 
 HANDLE = "@emsintesejur"
 TEMAS = {
- "classico": ("--bg:#F4F1EA;--fg:#1C232B;--ac:#6E1E1E;--line:#1C232B33;--muted:#3A434D", ""),
- "marinho": ("--bg:#14213D;--fg:#F4F1EA;--ac:#C9A96E;--line:#F4F1EA40;--muted:#D5D2CA", ""),
- "vinho": ("--bg:#5C1A1B;--fg:#F4F1EA;--ac:#E8D9B5;--line:#F4F1EA40;--muted:#E2D6D0", ""),
- "marinho_vermelho": ("--bg:#FFFFFF;--fg:#14213D;--ac:#8B1E1E;--line:#14213D33;--muted:#3A4660",
+ "classico": ("--bg:#F4F1EA;--fg:#1C232B;--ac:#6E1E1E;--ouro:#A8843F;--line:#1C232B33;--muted:#3A434D", ""),
+ "marinho": ("--bg:#14213D;--fg:#F4F1EA;--ac:#C9A96E;--ouro:#C9A96E;--line:#F4F1EA40;--muted:#D5D2CA", ""),
+ "vinho": ("--bg:#5C1A1B;--fg:#F4F1EA;--ac:#E8D9B5;--ouro:#C9A96E;--line:#F4F1EA40;--muted:#E2D6D0", ""),
+ "marinho_vermelho": ("--bg:#FFFFFF;--fg:#14213D;--ac:#8B1E1E;--ouro:#A8843F;--line:#14213D33;--muted:#3A4660",
    ".faixa{{position:absolute;left:0;top:0;bottom:0;width:28px;background:#14213D}}"),
- "editorial": ("--bg:#FFFFFF;--fg:#14213D;--ac:#14213D;--line:#14213D33;--muted:#3A4660",
+ "editorial": ("--bg:#FFFFFF;--fg:#14213D;--ac:#14213D;--ouro:#A8843F;--line:#14213D33;--muted:#3A4660",
    ".faixa{{position:absolute;left:0;right:0;top:0;height:250px;background:#14213D}} .marca{{color:#F4F1EA}} .selo{{color:#F4F1EA!important;border-color:#F4F1EA!important}} .meio{{margin-top:90px}}"),
 }
+
+# Logotipo do blog (mesmo desenho de _includes/logo.html), nas cores do card.
+LOGO = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" overflow="visible" aria-hidden="true"><defs><linearGradient id="logo-p" gradientUnits="userSpaceOnUse" x1="0" y1="-20" x2="0" y2="-104"><stop offset="0" style="stop-color:var(--ouro)" stop-opacity="1"/><stop offset="0.4" style="stop-color:var(--ouro)" stop-opacity="0.97"/><stop offset="1" style="stop-color:var(--ouro)" stop-opacity="0.2"/></linearGradient><mask id="logo-m" maskUnits="userSpaceOnUse" x="-10" y="-10" width="900" height="150"><rect x="-10" y="-10" width="900" height="150" fill="#fff"/><path d="M0 -27 C-9 -31 -15 -42 -15 -56 C-15 -76 -6 -92 8 -104 C15 -88 17 -70 14 -54 C12 -42 7 -32 0 -27 Z" transform="translate(76 79) rotate(24) scale(.76)" fill="#000" stroke="#000" stroke-width="11"/></mask><mask id="logo-c" maskUnits="userSpaceOnUse" x="-30" y="-120" width="60" height="130"><rect x="-30" y="-120" width="60" height="130" fill="#fff"/><path d="M0 -24 C-1 -48 1 -70 6 -92 M-17 -50 L-3 -41 M17.5 -60 L4 -50" fill="none" stroke="#000" stroke-width="2.3"/></mask></defs><g fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#logo-m)"><path style="stroke:var(--fg)" stroke-width="4" d="M60 52 C48 43 30 41 12 44 V100 C30 97 48 99 60 108 C72 99 90 97 108 100 V44 C90 41 72 43 60 52 V108"/></g><path d="M23 58 C32 57.5 41 59 49 62 M23 70 C32 69.5 41 71 49 74 M23 82 C32 81.5 41 83 49 86" fill="none" style="stroke:var(--fg)" stroke-width="3" stroke-linecap="round"/><g transform="translate(76 79) rotate(24) scale(.76)"><g fill="url(#logo-p)" mask="url(#logo-c)"><path d="M0 0 L-2.6 -11 L-1.5 -30 L1.5 -30 L2.6 -11 Z"/><path d="M0 -27 C-9 -31 -15 -42 -15 -56 C-15 -76 -6 -92 8 -104 C15 -88 17 -70 14 -54 C12 -42 7 -32 0 -27 Z"/></g></g><circle cx="73" cy="85" r="4.4" style="fill:var(--ac)"/></svg>'''
 
 TEMPLATE = """<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@400;600&display=block" rel="stylesheet"><style>
 :root{{{vars}}}
@@ -23,7 +26,8 @@ body{{width:1080px;height:1350px;background:var(--bg);color:var(--fg);
   font-family:'Inter',sans-serif;}}
 .card{{position:absolute;inset:0;padding:96px 96px 88px;display:flex;flex-direction:column}}
 .top{{display:flex;justify-content:space-between;align-items:center}}
-.marca{{font-family:'Crimson Text',serif;font-size:44px;line-height:1}} .marca .em{{font-weight:400;color:var(--muted)}} .marca .s{{font-weight:700}} .marca .p{{color:var(--ac);font-weight:700}}
+.marca{{display:flex;align-items:center;gap:18px;font-family:'Crimson Text',serif;font-size:46px;line-height:1;white-space:nowrap}} .marca svg{{display:block;width:92px}} .marca .em{{font-weight:400;color:var(--ouro);margin-right:.2em}} .marca .s{{font-weight:600}} .marca .p{{color:var(--ac);font-weight:600}}
+.nome{{position:relative;padding-bottom:12px}} .nome::after{{content:"";position:absolute;left:8%;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--ouro));opacity:.8}}
 .selo{{font-size:20px;letter-spacing:.22em;text-transform:uppercase;color:var(--ac);
   border:2px solid var(--ac);padding:10px 18px;font-weight:600}}
 .meio{{flex:1;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:40px 0}}
@@ -37,7 +41,7 @@ body{{width:1080px;height:1350px;background:var(--bg);color:var(--fg);
 .fonte b{{display:block;font-size:16px;letter-spacing:.2em;color:var(--ac);margin-bottom:6px}}
 .handle{{font-size:22px;font-weight:600;white-space:nowrap}} .handle .n{{color:var(--ac);margin-right:18px}} .sem-titulo .titulo,.sem-titulo .regua{{display:none}}
 </style></head><body><div class="faixa"></div><div class="card">
-<div class="top"><div class="marca"><span class="em">Em</span><span class="s">Síntese</span><span class="p">.</span></div><div class="selo">{serie}</div></div>
+<div class="top"><div class="marca">{logo}<div class="nome"><span class="em">em</span><span class="s">sín·te·se</span><span class="p">.</span></div></div><div class="selo">{serie}</div></div>
 <div class="meio {classe}" id="m"><div class="regua"></div>
 <div class="titulo">{titulo}</div>
 <div class="corpo"><p class="texto" id="t">{texto}</p></div></div>
@@ -64,7 +68,7 @@ def render(cards, tema="marinho_vermelho"):
                     r["fonte"] = "Texto completo em emsintese.github.io"
             rotulo = r.get("rotulo") or ("LEIA NO BLOG" if artigo else "FONTE")
             contador = f'<span class="n">{html.escape(r["contador"])}</span>' if r.get("contador") else ""
-            pg.set_content(TEMPLATE.format(handle=HANDLE, vars=vars_, extra=extra, rotulo=rotulo, contador=contador,
+            pg.set_content(TEMPLATE.format(logo=LOGO, handle=HANDLE, vars=vars_, extra=extra, rotulo=rotulo, contador=contador,
                 classe="sem-titulo" if r.get("continuacao") else "",
                 **{k: html.escape((r.get(k) or "").strip()) for k in ("serie", "titulo", "texto", "fonte")}),
                 wait_until="networkidle")
