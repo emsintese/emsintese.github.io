@@ -33,14 +33,16 @@ blockquote{margin:20px 0;padding-left:16px;border-left:2px solid var(--linha);co
 .banner{position:relative;background:var(--marinho);color:#F4F1EA;border-top:4px solid var(--ac);overflow:hidden}
 .banner::before{content:"";position:absolute;inset:0;
   background:repeating-linear-gradient(135deg,rgba(244,241,234,.035) 0 1px,transparent 1px 14px);pointer-events:none}
-.banner::after{content:"§";position:absolute;right:-10px;top:50%;transform:translateY(-58%);
-  font-family:'Crimson Text',serif;font-size:300px;line-height:1;color:rgba(244,241,234,.06);pointer-events:none}
-.banner-in{position:relative;z-index:1;padding-top:46px;padding-bottom:38px}
-.verbete{display:inline-block;color:#F4F1EA;text-decoration:none}
-.verbete-em{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:.75rem;letter-spacing:.35em;color:#C9A96E;margin-bottom:2px}
-.verbete-palavra{display:block;font-weight:600;font-size:3.4rem;line-height:1}
+.banner-in{position:relative;z-index:1;padding-top:36px;padding-bottom:32px}
+.verbete{display:flex;width:fit-content;align-items:center;gap:26px;color:#F4F1EA;text-decoration:none}
+.simbolo{flex:none;width:118px;line-height:0}
+.simbolo svg{display:block;width:100%}
+.verbete-em{font-size:3.4rem;line-height:1;color:#C9A96E;margin-right:.2em}
+.verbete-palavra{font-weight:600;font-size:3.4rem;line-height:1}
 .verbete-palavra .ponto{color:#B83A3A}
-.verbete-def{display:block;font-style:italic;font-size:1.1rem;color:#D5D2CA;margin-top:10px}
+.verbete-def{position:relative;display:table;font-style:italic;font-size:1.1rem;color:#D5D2CA;margin-top:6px;padding-bottom:9px}
+.verbete-def::after{content:"";position:absolute;left:8%;right:0;bottom:0;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(201,169,110,0),rgba(201,169,110,.06) 20%,rgba(201,169,110,.22) 42%,rgba(201,169,110,.5) 64%,rgba(205,176,121,.8) 84%,rgba(222,203,163,.95))}
 .verbete-def i{color:#C9A96E}
 .menu-in::-webkit-scrollbar{display:none}
 .menu{position:relative;z-index:1;border-top:1px solid rgba(244,241,234,.14);background:rgba(0,0,0,.12)}
@@ -48,8 +50,9 @@ blockquote{margin:20px 0;padding-left:16px;border-left:2px solid var(--linha);co
   font-family:Inter,sans-serif;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
 .menu a{color:#D5D2CA;text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
 .menu a:hover{color:#fff;border-bottom-color:#B83A3A}
-@media(max-width:520px){.banner-in{padding-top:38px;padding-bottom:30px}.verbete-palavra{font-size:2.6rem}
-  .banner::after{font-size:200px}.menu-in{gap:0 16px;font-size:.64rem;letter-spacing:.08em;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:30px}}
+@media(max-width:520px){.banner-in{padding-top:28px;padding-bottom:24px}.verbete{gap:12px}.simbolo{width:72px}.verbete-em,.verbete-palavra{font-size:2.15rem}
+  .verbete-def{font-size:1rem;padding-bottom:7px}.menu-in{gap:0 16px;font-size:.64rem;letter-spacing:.08em;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:30px}}
+@media(max-width:350px){.verbete{gap:10px}.simbolo{width:52px}.verbete-def{font-size:.95rem;white-space:nowrap}}
 
 /* Tipos e filtro */
 .tag{display:inline-block;font-size:.6rem;letter-spacing:.12em;padding:2px 6px;margin-right:8px;border:1px solid currentColor;border-radius:2px;vertical-align:1px}
