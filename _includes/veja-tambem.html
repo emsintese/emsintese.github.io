@@ -1,0 +1,45 @@
+{% comment %}
+Até três textos da mesma área: primeiro os que têm palavra do título em comum,
+depois os publicados logo antes deste (e, no fim da fila, os mais novos).
+Se a área ainda não tiver outros dois textos, completa com os mais recentes das demais.
+{% endcomment %}
+{% assign cat = page.categories.first %}
+{% assign comuns = " justiça militar militares penal processo crime crimes direito quando sobre para como pelo pela artigo " %}
+{% assign palavras = page.title | downcase | replace: ":", "" | replace: ",", "" | replace: "?", "" | split: " " %}
+{% assign afins = "" | split: "" %}
+{% assign antigos = "" | split: "" %}
+{% assign novos = "" | split: "" %}
+{% assign passou = false %}
+{% for p in site.categories[cat] %}
+  {% if p.url == page.url %}{% assign passou = true %}{% continue %}{% endif %}
+  {% assign alvo = p.title | downcase | replace: ":", "" | replace: ",", "" | replace: "?", "" | prepend: " " | append: " " %}
+  {% assign afim = false %}
+  {% for w in palavras %}
+    {% assign ww = w | prepend: " " | append: " " %}
+    {% if w.size > 3 %}{% unless comuns contains ww %}{% if alvo contains ww %}{% assign afim = true %}{% endif %}{% endunless %}{% endif %}
+  {% endfor %}
+  {% if afim %}{% assign afins = afins | push: p %}
+  {% elsif passou %}{% assign antigos = antigos | push: p %}
+  {% else %}{% assign novos = novos | push: p %}{% endif %}
+{% endfor %}
+{% assign veja = afins | concat: antigos | concat: novos | slice: 0, 3 %}
+{% if veja.size < 2 %}
+  {% for p in site.posts %}
+    {% if veja.size >= 3 %}{% break %}{% endif %}
+    {% unless p.categories.first == cat %}{% assign veja = veja | push: p %}{% endunless %}
+  {% endfor %}
+{% endif %}
+{% if veja.size > 0 %}
+<nav class="veja" aria-labelledby="veja-titulo">
+  <h2 id="veja-titulo" class="sec">Veja também</h2>
+  <ul class="lista">
+  {% for p in veja %}
+    {% assign a = site.areas | where: "slug", p.categories.first | first %}
+    <li><a class="item" href="{{ p.url | relative_url }}">
+      <span class="meta"><span class="tag tag-{{ p.tipo }}">{% if p.tipo == "sintese" %}Síntese{% else %}Artigo{% endif %}</span>{{ a.nome }}</span>
+      <span class="t">{% if p.tipo == "artigo" %}Artigo: {% endif %}{{ p.title }}</span>
+    </a></li>
+  {% endfor %}
+  </ul>
+</nav>
+{% endif %}

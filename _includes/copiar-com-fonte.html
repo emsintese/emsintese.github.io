@@ -1,0 +1,21 @@
+{% comment %}
+Copia a tese com a fonte entre parênteses, sem aspas: o texto é uma síntese, não a transcrição do julgado.
+{% endcomment %}
+{% assign tese = page.resumo | strip %}
+{% assign fim = tese | slice: -1, 1 %}
+{% if fim == "." %}{% assign corte = tese.size | minus: 1 %}{% assign tese = tese | slice: 0, corte %}{% endif %}
+{% assign fonte = page.fontes | join: "; " | replace: " · ", ", " | strip %}
+<div class="copiar-fonte">
+  <button type="button" data-texto="{{ tese | escape }} ({{ fonte | escape }})."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span role="status">Copiar com a fonte</span></button>
+</div>
+<script>
+(function(){
+  var b=document.querySelector('.copiar-fonte button'),r=b.querySelector('span'),original=r.textContent,espera;
+  b.addEventListener('click',function(){
+    copiarTexto(b.dataset.texto,b,function(ok){
+      r.textContent=ok?'Copiado':'Não foi possível copiar';
+      clearTimeout(espera);espera=setTimeout(function(){r.textContent=original},2000);
+    });
+  });
+})();
+</script>

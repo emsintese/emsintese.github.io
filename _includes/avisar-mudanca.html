@@ -1,0 +1,17 @@
+{% comment %}
+O leitor avisa que o entendimento mudou pela mensagem direta do Instagram.
+O link do Instagram não leva texto pronto; por isso a mensagem é copiada no clique, para colar na conversa.
+{% endcomment %}
+{% capture msg %}Olá! Acho que este entendimento mudou: {{ page.title }} ({{ page.url | absolute_url }}). Julgado ou lei mais recente: {% endcapture %}
+<div class="avisar">
+  <p><strong>O entendimento mudou?</strong> <a href="https://ig.me/m/{{ site.instagram }}" target="_blank" rel="noopener" data-msg="{{ msg | escape }}">Avise por mensagem no Instagram</a></p>
+  <p class="avisar-nota" role="status">A mensagem já vai copiada: é só colar na conversa.</p>
+</div>
+<script>
+(function(){
+  var a=document.querySelector('.avisar a'),n=document.querySelector('.avisar-nota');
+  a.addEventListener('click',function(){
+    copiarTexto(a.dataset.msg,a,function(ok){n.textContent=ok?'Mensagem copiada. Cole na conversa e, se souber, indique o julgado ou a lei.':'Não foi possível copiar. Na mensagem, diga qual é o texto e, se souber, o julgado ou a lei.'});
+  });
+})();
+</script>

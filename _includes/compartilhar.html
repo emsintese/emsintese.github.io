@@ -20,16 +20,8 @@
   var s=document.querySelector('.compartilhar'),url=s.dataset.url,titulo=s.dataset.titulo;
   var copiar=s.querySelector('[data-acao=copiar]'),mais=s.querySelector('[data-acao=mais]'),status=s.querySelector('.comp-aviso'),espera;
   function aviso(txt){status.textContent=txt;clearTimeout(espera);espera=setTimeout(function(){status.textContent=''},2000)}
-  function reserva(){
-    var c=document.createElement('textarea'),ok=false;
-    c.value=url;c.setAttribute('readonly','');c.style.cssText='position:fixed;top:0;opacity:0';
-    document.body.appendChild(c);c.select();
-    try{ok=document.execCommand('copy')}catch(e){}
-    c.remove();copiar.focus();aviso(ok?'Link copiado':'Não foi possível copiar');
-  }
   copiar.addEventListener('click',function(){
-    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){aviso('Link copiado')},reserva);
-    else reserva();
+    copiarTexto(url,copiar,function(ok){aviso(ok?'Link copiado':'Não foi possível copiar')});
   });
   if(navigator.share){
     mais.hidden=false;

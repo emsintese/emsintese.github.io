@@ -1,0 +1,14 @@
+<script>
+// Copia um texto e avisa se deu certo: aoFim(true) ou aoFim(false).
+function copiarTexto(texto,botao,aoFim){
+  function reserva(){
+    var c=document.createElement('textarea'),ok=false;
+    c.value=texto;c.setAttribute('readonly','');c.style.cssText='position:fixed;top:0;opacity:0';
+    document.body.appendChild(c);c.select();
+    try{ok=document.execCommand('copy')}catch(e){}
+    c.remove();botao.focus();aoFim(ok);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(function(){aoFim(true)},reserva);
+  else reserva();
+}
+</script>

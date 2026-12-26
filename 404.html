@@ -1,0 +1,10 @@
+---
+layout: default
+title: Página não encontrada
+permalink: /404.html
+---
+<h1 class="sec-t">Página não encontrada</h1>
+<p>O endereço pode ter mudado ou estar incompleto. Procure o assunto na <a href="{{ '/' | relative_url }}">página inicial</a>, que tem busca, ou escolha uma área no menu acima.</p>
+<h2 class="sec">Mais recentes</h2>
+{% assign recentes = site.posts | slice: 0, 3 %}
+{% include lista.html posts=recentes %}

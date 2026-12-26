@@ -94,3 +94,20 @@ blockquote{margin:20px 0;padding-left:16px;border-left:2px solid var(--linha);co
 .post-sintese .sintese{font-size:1.4rem;line-height:1.5;padding:22px 26px;margin-bottom:36px}
 .post-sintese .sintese span{font-size:.7rem;margin-bottom:8px}
 @media(max-width:520px){.post-sintese .sintese{font-size:1.28rem;padding:18px 20px}}
+
+/* Copiar com a fonte */
+.copiar-fonte{margin:-20px 0 36px}
+.copiar-fonte button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;font-family:Inter,sans-serif;font-size:.78rem;font-weight:500;color:var(--marinho);background:none;border:1px solid var(--marinho);border-radius:2px;cursor:pointer}
+.copiar-fonte button:hover{color:#fff;background:var(--marinho)}
+.copiar-fonte svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Veja também */
+.veja{margin-top:44px}
+.veja .t{font-size:1.15rem}
+.veja .item{padding:14px 0}
+
+/* Aviso do leitor: entendimento mudou */
+.avisar{margin-top:28px;font-family:Inter,sans-serif;font-size:.8rem;line-height:1.6}
+.avisar p{margin:0}
+.avisar a{display:inline-block;padding:6px 0;color:var(--ac)}
+.avisar .avisar-nota{font-size:.75rem;color:var(--muted)}
