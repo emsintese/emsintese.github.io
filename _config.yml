@@ -4,6 +4,7 @@ lang: pt-BR
 url: "https://emsintese.github.io"
 baseurl: ""
 instagram: emsintesejur
+google_site_verification: EJqUp8mpgdrX3mu_1lgkacD_uJWjfrEY_j12cHnGVEI
 permalink: /:categories/:title/
 timezone: America/Sao_Paulo
 markdown: kramdown
