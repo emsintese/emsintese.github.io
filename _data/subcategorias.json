@@ -53,9 +53,39 @@
       "Concurso de Crimes"
     ]},
     {"grupo": "Penal Especial", "itens": [
-      "Código Penal (Parte Especial)",
-      "Lei 11.343/2006",
-      "Lei 12.850/2013"
+      "Crimes contra a vida",
+      "Lesões Corporais",
+      "Periclitação da vida e da saúde",
+      "Crimes contra a honra",
+      "Intimidação sistemática (bullying)",
+      "Crimes contra o patrimônio",
+      "Crimes contra a liberdade individual",
+      "Crimes contra a dignidade sexual",
+      "Crimes de Perigo Comum",
+      "Crimes contra a paz e fé pública",
+      "Crimes contra a Administração Pública",
+      "Crimes praticados por funcionário público",
+      "Crimes praticados por particular contra a Administração",
+      "Crimes em licitações",
+      "Crimes contra o Estado Democrático de Direito"
+    ]},
+    {"grupo": "Legislação Extravagante", "itens": [
+      "Abuso de Autoridade (Lei 13.869/2019)",
+      "Drogas (Lei 11.343/2006)",
+      "Crimes Hediondos (Lei 8.072/1990)",
+      "Prisão temporária (Lei 7.960/1989)",
+      "Interceptação Telefônica (Lei 9.296/1996)",
+      "Racismo (Lei 7.716/1989)",
+      "Tortura (Lei 9.455/1997)",
+      "Estatuto do Desarmamento (Lei 10.826/2003)",
+      "Crimes ambientais (Lei 9.605/1998)",
+      "Crimes do CTB (Lei 9.503/1997)",
+      "Organização Criminosa (Lei 12.850/2013)",
+      "Crimes Tributários",
+      "Lei Maria da Penha (Lei 11.340/2006)",
+      "Jecrim (Lei 9.099/1995)",
+      "Investigação pelo delegado (Lei 12.830/2013)",
+      "ECA (Lei 8.069/1990)"
     ]}
   ],
   "processo-penal": [
