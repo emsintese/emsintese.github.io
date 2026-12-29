@@ -8,8 +8,8 @@
   var atual='todos';
   window.aplicarFiltro=function(){
     document.querySelectorAll('.lista').forEach(function(ul){
-      var vis=0;
-      ul.querySelectorAll('li').forEach(function(li){var ok=atual==='todos'||li.dataset.tipo===atual;li.hidden=!ok;if(ok)vis++;});
+      var vis=0,s=document.getElementById('subcategoria'),sub=s?s.value:'';
+      ul.querySelectorAll('li').forEach(function(li){var ok=(atual==='todos'||li.dataset.tipo===atual)&&(!sub||li.dataset.sub===sub);li.hidden=!ok;if(ok)vis++;});
       var v=ul.nextElementSibling; if(v&&v.classList.contains('filtro-vazio')) v.hidden=vis>0||!ul.children.length;
     });
   };

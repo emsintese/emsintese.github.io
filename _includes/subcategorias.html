@@ -1,0 +1,23 @@
+{% comment %}
+Seletor de subcategorias da área. Mostra só as que já têm texto.
+A lista fica em _data/subcategorias.json. O link /areas/AREA/#slug abre já filtrado.
+{% endcomment %}
+{% assign grupos = site.data.subcategorias[include.area] %}{% assign ps = site.categories[include.area] %}
+{% capture opcoes %}{% for g in grupos %}{% capture o %}{% for i in g.itens %}{% assign n = ps | where: "subcategoria", i | size %}{% if n > 0 %}<option value="{{ i | slugify: 'latin' }}">{{ i }} ({{ n }})</option>{% endif %}{% endfor %}{% endcapture %}{% if o contains "option" %}{% if g.grupo != "" %}<optgroup label="{{ g.grupo }}">{{ o }}</optgroup>{% else %}{{ o }}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+{% if opcoes contains "option" %}
+<div class="subcategorias"><label for="subcategoria">Subcategoria</label>
+<select id="subcategoria" autocomplete="off"><option value="">Todas ({{ ps.size }})</option>{{ opcoes }}</select></div>
+<script>
+(function(){
+  var s=document.getElementById('subcategoria');
+  function abrir(){
+    var h=location.hash.slice(1);
+    s.value=[].some.call(s.options,function(o){return o.value===h})?h:'';
+    aplicarFiltro();
+  }
+  s.addEventListener('change',function(){history.replaceState(null,'',s.value?'#'+s.value:location.pathname);aplicarFiltro()});
+  window.addEventListener('hashchange',abrir);
+  document.addEventListener('DOMContentLoaded',abrir);
+})();
+</script>
+{% endif %}

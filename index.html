@@ -21,9 +21,9 @@ description: "Sínteses e artigos de Direito Constitucional, Administrativo, Pen
     if(!v){res.innerHTML='';todos.style.display='';return}
     function go(){
       var termos=v.split(/\s+/);
-      var hits=idx.filter(function(p){var h=norm(p.title+' '+p.resumo+' '+p.area+' '+p.texto+' '+p.fontes);return termos.every(function(t){return h.indexOf(t)>-1})});
+      var hits=idx.filter(function(p){var h=norm(p.title+' '+p.resumo+' '+p.area+' '+(p.subcategoria||'')+' '+p.texto+' '+p.fontes);return termos.every(function(t){return h.indexOf(t)>-1})});
       todos.style.display='none';
-      res.innerHTML=hits.length?'<ul class="lista">'+hits.map(function(p){var art=p.tipo==='artigo';return '<li data-tipo="'+p.tipo+'"><a class="item" href="'+p.url+'"><span class="meta"><span class="tag tag-'+p.tipo+'">'+(art?'Artigo':'Síntese')+'</span>'+esc(p.area)+' · '+p.data+'</span><span class="t">'+(art?'Artigo: ':'')+esc(p.title)+'</span>'+(p.resumo?'<span class="r">'+esc(p.resumo)+'</span>':'')+'</a></li>'}).join('')+'</ul><p class="vazio filtro-vazio" hidden>Nada nesta seleção.</p>':'<p class="vazio">Nada encontrado.</p>';
+      res.innerHTML=hits.length?'<ul class="lista">'+hits.map(function(p){var art=p.tipo==='artigo';return '<li data-tipo="'+p.tipo+'"><a class="item" href="'+p.url+'"><span class="meta"><span class="tag tag-'+p.tipo+'">'+(art?'Artigo':'Síntese')+'</span>'+esc(p.area)+(p.subcategoria?' · '+esc(p.subcategoria):'')+' · '+p.data+'</span><span class="t">'+(art?'Artigo: ':'')+esc(p.title)+'</span>'+(p.resumo?'<span class="r">'+esc(p.resumo)+'</span>':'')+'</a></li>'}).join('')+'</ul><p class="vazio filtro-vazio" hidden>Nada nesta seleção.</p>':'<p class="vazio">Nada encontrado.</p>';
       if(window.aplicarFiltro) aplicarFiltro();
     }
     if(idx)go();else fetch('{{ "/busca.json" | relative_url }}').then(function(r){return r.json()}).then(function(d){idx=d;go()});

@@ -2,6 +2,7 @@
 layout: post
 title: "ANPP na Justiça Militar: o STJ se alinhou ao STF"
 categories: [militar]
+subcategoria: "Ação penal militar"
 resumo: "O acordo de não persecução penal é aplicável aos crimes julgados pela Justiça Militar (STJ, Informativo 858)."
 fontes:
   - "STJ, 6ª Turma, HC 988.351/MG, Rel. Min. Og Fernandes, j. 05/08/2025 (Informativo 858)."

@@ -1,0 +1,101 @@
+{
+  "constitucional": [
+    {"grupo": "", "itens": [
+      "Constitucionalismo",
+      "Poder Constituinte",
+      "Normas Constitucionais",
+      "Representação Interventiva",
+      "Direitos Individuais e Coletivos",
+      "Direitos Individuais em espécie",
+      "Ações Constitucionais",
+      "Direitos Sociais",
+      "Direitos de Nacionalidade",
+      "Direitos Políticos",
+      "Organização do Estado",
+      "Da Intervenção",
+      "Poder Legislativo",
+      "Poder Executivo",
+      "Poder Judiciário",
+      "Das Forças Armadas",
+      "Da Segurança Pública",
+      "Ordem Social"
+    ]}
+  ],
+  "administrativo": [
+    {"grupo": "", "itens": [
+      "Regime Jurídico Administrativo",
+      "Organização Administrativa",
+      "Atos Administrativos",
+      "Poderes Administrativos",
+      "Licitações (antiga)",
+      "Licitações (nova)",
+      "Contratos administrativos",
+      "Serviços Públicos",
+      "Agentes Públicos",
+      "Bens Públicos",
+      "Responsabilidade Civil do Estado",
+      "Processo Administrativo",
+      "Improbidade Administrativa"
+    ]}
+  ],
+  "penal": [
+    {"grupo": "Penal Geral", "itens": [
+      "Introdução ao Direito Penal",
+      "Princípios do Direito Penal",
+      "Lei Penal",
+      "Teoria Geral do Crime",
+      "Ilicitude",
+      "Culpabilidade",
+      "Erro no Direito Penal",
+      "Concurso de Pessoas",
+      "Extinção da Punibilidade",
+      "Teoria Geral da Pena",
+      "Concurso de Crimes"
+    ]},
+    {"grupo": "Penal Especial", "itens": [
+      "Código Penal (Parte Especial)",
+      "Lei 11.343/2006",
+      "Lei 12.850/2013"
+    ]}
+  ],
+  "processo-penal": [
+    {"grupo": "", "itens": [
+      "Juiz das Garantias",
+      "Inquérito Policial",
+      "Ação Penal",
+      "Ação Civil Ex Delicto",
+      "Competência",
+      "Teoria Geral das Provas",
+      "Prisão",
+      "Atos Processuais",
+      "Questões e Processo Incidentais",
+      "Medidas Assecuratórias",
+      "Procedimentos",
+      "Sentença",
+      "Sujeitos Processuais",
+      "Nulidades",
+      "Teoria Geral dos Recursos"
+    ]}
+  ],
+  "militar": [
+    {"grupo": "Direito Penal Militar", "itens": [
+      "Aplicação da lei penal militar",
+      "Antijuridicidade (ilicitude)",
+      "Culpabilidade",
+      "Penas",
+      "Principais Crimes em espécie"
+    ]},
+    {"grupo": "Processo Penal Militar", "itens": [
+      "Noções introdutórias",
+      "Investigação criminal militar",
+      "Procedimentos",
+      "Ação penal militar",
+      "Competência",
+      "Sujeitos processuais",
+      "Recursos"
+    ]},
+    {"grupo": "", "itens": [
+      "Direito Administrativo Militar"
+    ]}
+  ]
+}

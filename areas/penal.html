@@ -6,5 +6,6 @@ description: "Sínteses e artigos de Direito Penal: teses dos tribunais em pouca
 ---
 <h1 class="sec-t">Penal</h1>
 {% include filtro.html %}
+{% include subcategorias.html area="penal" %}
 {% assign ps = site.categories["penal"] %}
 {% if ps %}{% include lista.html posts=ps %}{% else %}<p class="vazio">Ainda não há textos nesta área.</p>{% endif %}

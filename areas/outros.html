@@ -6,5 +6,6 @@ description: "Sínteses e artigos de outras áreas do Direito: teses dos tribuna
 ---
 <h1 class="sec-t">Outros</h1>
 {% include filtro.html %}
+{% include subcategorias.html area="outros" %}
 {% assign ps = site.categories["outros"] %}
 {% if ps %}{% include lista.html posts=ps %}{% else %}<p class="vazio">Ainda não há textos nesta área.</p>{% endif %}

@@ -6,5 +6,6 @@ description: "Sínteses e artigos de Direito Militar: teses dos tribunais em pou
 ---
 <h1 class="sec-t">Militar</h1>
 {% include filtro.html %}
+{% include subcategorias.html area="militar" %}
 {% assign ps = site.categories["militar"] %}
 {% if ps %}{% include lista.html posts=ps %}{% else %}<p class="vazio">Ainda não há textos nesta área.</p>{% endif %}

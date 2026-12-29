@@ -20,7 +20,8 @@ API = "https://graph.facebook.com/v26.0"  # API do Instagram com login unificado
 HOJE = datetime.now(timezone(timedelta(hours=-3))).date()
 
 COLUNAS = {"ID": "id", "Status": "status", "Série": "serie", "Título": "titulo", "Texto": "texto",
-           "Fonte": "fonte", "Legenda": "legenda", "Link do blog": "link", "Data de publicação": "data"}
+           "Fonte": "fonte", "Legenda": "legenda", "Link do blog": "link", "Data de publicação": "data",
+           "Subcategoria": "subcategoria"}
 
 
 def baixar(url):

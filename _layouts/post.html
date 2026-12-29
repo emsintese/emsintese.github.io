@@ -4,7 +4,7 @@ layout: default
 {% assign area = site.areas | where: "slug", page.categories.first | first %}
 {% include copiar-texto.html %}
 <article class="post post-{{ page.tipo }}">
-  <p class="meta"><span class="tag tag-{{ page.tipo }}">{% if page.tipo == "sintese" %}Síntese{% else %}Artigo{% endif %}</span>{{ area.nome }} · {{ page.date | date: "%d/%m/%Y" }}</p>
+  <p class="meta"><span class="tag tag-{{ page.tipo }}">{% if page.tipo == "sintese" %}Síntese{% else %}Artigo{% endif %}</span>{{ area.nome }}{% if page.subcategoria %} · <a class="meta-sub" href="{{ '/areas/' | append: area.slug | append: '/' | relative_url }}#{{ page.subcategoria | slugify: 'latin' }}">{{ page.subcategoria }}</a>{% endif %} · {{ page.date | date: "%d/%m/%Y" }}</p>
   <h1>{% if page.tipo == "artigo" %}Artigo: {% endif %}{{ page.title }}</h1>
   {% if page.resumo %}<div class="sintese"><span>Em síntese</span>{{ page.resumo }}</div>{% endif %}
   {% if page.tipo == "sintese" and page.resumo and page.fontes %}{% include copiar-com-fonte.html %}{% endif %}

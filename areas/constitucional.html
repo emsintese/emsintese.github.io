@@ -6,5 +6,6 @@ description: "Sínteses e artigos de Direito Constitucional: teses dos tribunais
 ---
 <h1 class="sec-t">Constitucional</h1>
 {% include filtro.html %}
+{% include subcategorias.html area="constitucional" %}
 {% assign ps = site.categories["constitucional"] %}
 {% if ps %}{% include lista.html posts=ps %}{% else %}<p class="vazio">Ainda não há textos nesta área.</p>{% endif %}

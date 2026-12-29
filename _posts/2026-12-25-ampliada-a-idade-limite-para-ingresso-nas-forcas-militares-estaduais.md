@@ -2,6 +2,7 @@
 title: "Fixada a idade limite para ingresso nas forças militares estaduais"
 date: 2026-12-25 21:20:00 -0300
 categories: [constitucional]
+subcategoria: "Da Segurança Pública"
 tipo: artigo
 resumo: "Candidato pode ter até 35 anos (40, no caso de oficiais médicos, de saúde ou de outras especializações) na data de publicação do edital de concursos para polícias e bombeiros militares."
 fontes:
